@@ -6,7 +6,10 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 
 from ...core.config import Settings, get_settings
+from ...core.exceptions import NotFoundError
+from ...engine.audit_pipeline import AuditPipeline
 from ...repositories.call_repository import CallRepository, InMemoryCallRepository
+from ...schemas.audit_result import AuditResult
 from ...schemas.call import (
     CallIngestRequest,
     CallIngestResponse,
@@ -19,6 +22,11 @@ from ...services.ingestion_service import IngestionService
 router = APIRouter(prefix="/calls", tags=["calls"])
 
 
+def _resolve_settings(request: Request) -> Settings:
+    app_settings = getattr(request.app.state, "settings", None)
+    return app_settings if isinstance(app_settings, Settings) else get_settings()
+
+
 def get_call_repository(request: Request) -> CallRepository:
     """Resolve the active CallRepository from app state."""
     repository = getattr(request.app.state, "call_repository", None)
@@ -28,13 +36,30 @@ def get_call_repository(request: Request) -> CallRepository:
     return repository
 
 
+def get_audit_store(request: Request) -> dict[tuple[str, str], AuditResult]:
+    """Resolve the in-memory AuditResult store indexed by (call_id, policy_version)."""
+    store = getattr(request.app.state, "audit_results", None)
+    if store is None:
+        store = {}
+        request.app.state.audit_results = store
+    return store
+
+
+def get_audit_pipeline(request: Request) -> AuditPipeline:
+    """Resolve or lazily initialize the cached hybrid AuditPipeline on app state."""
+    pipeline = getattr(request.app.state, "audit_pipeline", None)
+    if pipeline is None:
+        pipeline = AuditPipeline(settings=_resolve_settings(request))
+        request.app.state.audit_pipeline = pipeline
+    return pipeline
+
+
 def get_ingestion_service(
     request: Request,
     repository: CallRepository = Depends(get_call_repository),
 ) -> IngestionService:
     """Construct an IngestionService bound to the app's repository and settings."""
-    app_settings = getattr(request.app.state, "settings", None)
-    settings = app_settings if isinstance(app_settings, Settings) else get_settings()
+    settings = _resolve_settings(request)
     return IngestionService(repository, default_policy_version=settings.default_policy_version)
 
 
@@ -99,3 +124,51 @@ async def list_calls(
         limit=limit,
         offset=offset,
     )
+
+
+@router.post(
+    "/{call_id}/audit",
+    response_model=AuditResult,
+    summary="Run the hybrid compliance audit pipeline on an ingested call",
+)
+async def audit_call_endpoint(
+    call_id: str,
+    policy_version: str | None = Query(default=None, description="Optional policy version filter"),
+    force: bool = Query(default=False, description="Recompute audit even if cached for this policy version"),
+    service: IngestionService = Depends(get_ingestion_service),
+    repository: CallRepository = Depends(get_call_repository),
+    pipeline: AuditPipeline = Depends(get_audit_pipeline),
+    audit_store: dict[tuple[str, str], AuditResult] = Depends(get_audit_store),
+) -> AuditResult:
+    """Execute validation, invariants, deterministic rules, and ML scoring for a stored call."""
+    record = service.get_call(call_id, policy_version=policy_version)
+    cache_key = (record.call_id, record.policy_version)
+    if not force and cache_key in audit_store:
+        return audit_store[cache_key]
+
+    result = pipeline.audit_call(record)
+    audit_store[cache_key] = result
+    repository.save(record.model_copy(update={"status": CallStatus.COMPLETED}))
+    return result
+
+
+@router.get(
+    "/{call_id}/audit",
+    response_model=AuditResult,
+    summary="Retrieve the latest compliance audit result for an ingested call",
+)
+async def get_call_audit(
+    call_id: str,
+    policy_version: str | None = Query(default=None, description="Optional policy version filter"),
+    service: IngestionService = Depends(get_ingestion_service),
+    audit_store: dict[tuple[str, str], AuditResult] = Depends(get_audit_store),
+) -> AuditResult:
+    """Fetch a previously computed AuditResult for the requested call and policy version."""
+    record = service.get_call(call_id, policy_version=policy_version)
+    result = audit_store.get((record.call_id, record.policy_version))
+    if result is None:
+        raise NotFoundError(
+            f"Audit result for call '{call_id}' under policy '{record.policy_version}' not found.",
+            details={"call_id": call_id, "policy_version": record.policy_version},
+        )
+    return result

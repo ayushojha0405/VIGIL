@@ -107,15 +107,21 @@ class DeterministicRuleEngine:
     def audit(
         self,
         source: PreprocessedCall | CallRecord | CallIngestRequest | Mapping[str, Any],
+        *,
+        raw_events: list[Any] | None = None,
     ) -> DeterministicRuleAuditReport:
         """Run full Stage 2 deterministic audit (preprocessing -> invariants -> rules)."""
         preprocessed = source if isinstance(source, PreprocessedCall) else preprocess_call(source)
-        raw_events = (
-            source.get("events")
-            if isinstance(source, Mapping) and isinstance(source.get("events"), list)
-            else None
+        resolved_raw_events = raw_events
+        if resolved_raw_events is None:
+            if isinstance(source, Mapping) and isinstance(source.get("events"), list):
+                resolved_raw_events = source.get("events")
+            elif isinstance(preprocessed.raw_payload.get("events"), list):
+                resolved_raw_events = preprocessed.raw_payload.get("events")
+        invariant_report = self._invariant_engine.evaluate(
+            preprocessed,
+            raw_events=resolved_raw_events,
         )
-        invariant_report = self._invariant_engine.evaluate(preprocessed, raw_events=raw_events)
 
         context = RuleContext(call=preprocessed, event_report=invariant_report.event_report)
 
