@@ -36,7 +36,7 @@ Every phase ends with:
 - [x] Phase 04: Backend Architecture & FastAPI Initialization (`feat: initialize FastAPI backend architecture`)
 - [x] Phase 05: Transcript Data Models (`feat: implement transcript and event schemas`)
 - [x] Phase 06: Transcript Ingestion API (`feat: implement transcript ingestion API`)
-- [ ] Phase 07: Transcript Normalization & Preprocessing (`feat: implement transcript normalization pipeline`)
+- [x] Phase 07: Transcript Normalization & Preprocessing (`feat: implement transcript normalization pipeline`)
 - [ ] Phase 08: Event Validation & Invariant Engine (`feat: implement structured event invariant verification`)
 - [ ] Phase 09: Deterministic Compliance Rule Engine (`feat: implement deterministic compliance rule engine`)
 - [ ] Phase 10: Dataset Collection & Preparation (`feat: prepare domain-specific compliance dataset`)
