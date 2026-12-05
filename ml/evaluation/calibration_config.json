@@ -1,0 +1,20 @@
+{
+  "model_name": "microsoft/deberta-v3-base",
+  "temperature": 1.0,
+  "confidence_threshold": 0.9,
+  "review_threshold": 0.5,
+  "labels": [
+    "SAFE",
+    "THREAT",
+    "COERCION",
+    "MISREPRESENTATION",
+    "PRIVACY_RISK",
+    "ABUSIVE_LANGUAGE"
+  ],
+  "validation_ece_before": 0.0594,
+  "validation_ece_after": 0.0594,
+  "test_ece_before": 0.0863,
+  "test_ece_after": 0.0863,
+  "test_nll_before": 0.4129,
+  "test_nll_after": 0.4129
+}
