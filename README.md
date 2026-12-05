@@ -29,6 +29,11 @@ VIGIL/
 ├── ROADMAP.md               # 24-phase incremental development roadmap
 ├── README.md                # Repository overview and workflow guide
 ├── SUBMISSION.md            # Technical submission report (800-word limit at release)
+├── pyproject.toml           # Project metadata and pytest configuration
+├── requirements.in          # Top-level backend & testing dependencies
+├── requirements.txt         # Strictly pinned dependency lockfile
+├── .python-version          # Pinned Python 3.12 version
+├── .env.example             # Environment variable template (safe defaults)
 └── .gitignore               # Exclusion rules for secrets, environments, and large binaries
 ```
 
@@ -45,7 +50,35 @@ VIGIL is built incrementally across **24 verified phases** (see [ROADMAP.md](ROA
 
 ---
 
+## Local Development Setup (Python 3.12)
+
+1. **Create and activate a Python 3.12 virtual environment:**
+   ```powershell
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   *(Linux/macOS: `python3.12 -m venv .venv && source .venv/bin/activate`)*
+
+2. **Install pinned dependencies:**
+   ```powershell
+   pip install -r requirements.txt
+   ```
+   *(ML dependencies such as `scikit-learn`, `torch`, and `transformers` are deferred to Stage 3.)*
+
+3. **Configure environment variables:**
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+4. **Verify the environment:**
+   ```powershell
+   pytest
+   ```
+
+---
+
 ## Current Status
 
 - **Phase 1 (Repository Initialization):** Complete — directory structure, `.gitignore`, project documentation, and Git initialization.
-- **Next:** Phase 2 — Python 3.12 environment, pinned dependencies, and `.env.example`.
+- **Phase 2 (Python Environment & Dependency Management):** Complete — Python 3.12 `.venv`, pinned `requirements.txt` (`requirements.in` + `pyproject.toml`), `.env.example`, and environment verification tests.
+- **Next:** Phase 3 — Requirements engineering, compliance policies, and system invariants (`docs/`).

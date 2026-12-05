@@ -31,7 +31,7 @@ Every phase ends with:
 ## Phase Progress Tracker
 
 - [x] Phase 01: Repository Initialization (`chore: initialize VIGIL project repository`)
-- [ ] Phase 02: Python Environment & Dependency Management (`chore: configure Python environment and dependencies`)
+- [x] Phase 02: Python Environment & Dependency Management (`chore: configure Python environment and dependencies`)
 - [ ] Phase 03: Requirements Engineering & Policy Specification (`docs: define compliance policies and system invariants`)
 - [ ] Phase 04: Backend Architecture & FastAPI Initialization (`feat: initialize FastAPI backend architecture`)
 - [ ] Phase 05: Transcript Data Models (`feat: implement transcript and event schemas`)
