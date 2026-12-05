@@ -81,4 +81,5 @@ VIGIL is built incrementally across **24 verified phases** (see [ROADMAP.md](ROA
 
 - **Phase 1 (Repository Initialization):** Complete — directory structure, `.gitignore`, project documentation, and Git initialization.
 - **Phase 2 (Python Environment & Dependency Management):** Complete — Python 3.12 `.venv`, pinned `requirements.txt` (`requirements.in` + `pyproject.toml`), `.env.example`, and environment verification tests.
-- **Next:** Phase 3 — Requirements engineering, compliance policies, and system invariants (`docs/`).
+- **Phase 3 (Requirements Engineering & Policy Specification):** Complete — `docs/requirements.md`, `docs/compliance_policies.md` (14 rules), `docs/system_invariants.md` (`INV-001`–`INV-006`, `SYS-001`–`SYS-010`), and `docs/architecture_decisions.md`.
+- **Next:** Phase 4 — FastAPI backend initialization, settings, structured logging, and health endpoints.
