@@ -1,17 +1,89 @@
 # VIGIL — Voice Integrity, Governance & Invariant Layer
 
-**Yubi Engineering Campus Challenge — Problem Statement 4: AI Voice Agent Safety & Invariant Verification**
+**AI Voice Agent Safety & Invariant Verification Platform**  
+*Yubi Engineering Campus Challenge — Problem Statement 4*
 
-VIGIL is an independent compliance auditing and safety verification platform for autonomous AI voice agents. It analyzes structured conversation transcripts and operational events using a hybrid architecture—combining deterministic invariant checks, explicit compliance rules, and semantic ML classification—to produce explainable `PASS`, `FAIL`, or `REVIEW` audit verdicts with traceable transcript evidence.
+VIGIL is an independent compliance auditing and safety verification platform for autonomous AI voice agents. Rather than acting as a voice agent itself, VIGIL evaluates voice-agent conversation transcripts and structured operational events to verify critical safety invariants, detect policy violations, and emit explainable, evidence-backed audit decisions.
 
 ---
 
-## Core Design Principles
+## Overview
 
-1. **Deterministic Safety First:** Confirmed hard-rule or invariant violations cannot be overridden by ML predictions.
-2. **Evidence Preservation:** Original transcripts and machine verdicts are preserved immutably for auditability.
-3. **Explainable Verdicts:** Every `FAIL` and `REVIEW` outcome cites the policy/invariant ID, utterance evidence, speaker, timestamp, and detection method.
-4. **Scale-Ready Architecture:** Built to evolve cleanly toward asynchronous background auditing (Redis + Celery + PostgreSQL) for high-volume call auditing (~100,000 calls/day).
+Customer-facing AI voice agents operating in lending, collections, and financial support carry high compliance risk. Automated auditing must catch violations reliably at scale (**~100,000 calls/day**) without relying blindly on fragile keyword checks or opaque LLM judgments alone.
+
+VIGIL enforces a **deterministic-first, hybrid verification pipeline**:
+
+1. **Transcript Validation & Normalization:** Validates structured call payloads, canonicalizes speakers and timestamps, and preserves original transcript evidence immutably.
+2. **Event & Invariant Verification:** Enforces strict operational sequencing (e.g., identity verification must precede protected account disclosures) and detects missing, duplicate, or contradictory events.
+3. **Deterministic Rule Engine:** Applies explicit policy rules for clear-cut breaches such as OTP/PIN solicitation, unauthorized financial commitments, explicit threats, and missing mandatory disclosures.
+4. **Semantic ML Classification:** Identifies paraphrased threats, coercion, abusive language, privacy risks, and contextual misrepresentation using calibrated NLP classifiers.
+5. **Hybrid Decision Engine:** Synthesizes deterministic findings and ML confidence scores into a reproducible **`PASS`**, **`FAIL`**, or **`REVIEW`** verdict with exact utterance evidence.
+
+---
+
+## Audit Verdicts & Safety Guarantees
+
+| Verdict | Meaning |
+| :--- | :--- |
+| **`PASS`** | Zero rule or invariant violations, consistent event telemetry, and clean semantic classification. |
+| **`FAIL`** | One or more confirmed invariant, deterministic rule, or high-confidence semantic violations, backed by traceable evidence. |
+| **`REVIEW`** | Low/borderline semantic confidence, incomplete or contradictory event telemetry, or uncertain evidence requiring human inspection. |
+
+### Non-Negotiable Principles
+- **Deterministic Boundaries Hold First:** A confirmed hard-rule or invariant violation can never be overridden by an ML `SAFE` prediction.
+- **No Silent Passes on Missing Evidence:** Missing or contradictory operational events cannot silently resolve to `PASS`.
+- **Immutable Evidence & Audit Lineage:** Raw transcript payloads and original machine-generated verdicts are preserved even after human review overrides.
+- **Untrusted Input Isolation:** Transcript text is treated strictly as untrusted data; embedded prompt-injection strings never control auditing behavior.
+
+---
+
+## Architecture
+
+```text
+                VOICE AGENT TRANSCRIPTS & EVENTS
+                               |
+                               v
+                INGESTION & SCHEMA VALIDATION
+                      (FastAPI + Pydantic)
+                               |
+                               v
+                   TRANSCRIPT NORMALIZATION
+               (Preserves Raw Transcript Immutably)
+                               |
+                               v
+                 EVENT VALIDATION & INVARIANTS
+                               |
+                +--------------+--------------+
+                |                             |
+                v                             v
+         DETERMINISTIC                 SEMANTIC ML
+          RULE ENGINE                  CLASSIFIER
+                |                             |
+                +--------------+--------------+
+                               |
+                               v
+                        DECISION ENGINE
+                  (PASS  |  FAIL  |  REVIEW)
+                               |
+                +--------------+--------------+
+                |              |              |
+                v              v              v
+           POSTGRESQL     REVIEW QUEUE    ANALYTICS UI
+          AUDIT STORE    (HUMAN REVIEW)     (REACT)
+```
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **API & Validation** | Python 3.12, FastAPI, Pydantic v2, pydantic-settings |
+| **Database & ORM** | PostgreSQL, SQLAlchemy, psycopg |
+| **Async Processing** | Redis, Celery |
+| **ML / NLP** | Scikit-learn (TF-IDF + Logistic Regression baseline), PyTorch, Hugging Face Transformers (DeBERTa-v3-base), ONNX Runtime |
+| **Frontend** | React, TypeScript, Tailwind CSS, Recharts |
+| **Testing & Packaging** | Pytest, HTTPX, Locust, Docker & Docker Compose |
 
 ---
 
@@ -19,74 +91,73 @@ VIGIL is an independent compliance auditing and safety verification platform for
 
 ```text
 VIGIL/
-├── backend/                 # FastAPI service, schemas, ingestion, invariants, rules, engine
-├── frontend/                # React + TypeScript + Tailwind compliance dashboard
-├── ml/                      # Datasets, training scripts, evaluation, and model artifacts
-├── tests/                   # Unit, integration, invariant, and adversarial test suites
-├── sample_data/             # Sample transcripts and evaluation datasets
-├── docs/                    # Requirements, compliance policies, invariants, and ADRs
-├── PROJECT_DESCRIPTION.md   # Problem context and architecture specification
-├── ROADMAP.md               # 24-phase incremental development roadmap
-├── README.md                # Repository overview and workflow guide
-├── SUBMISSION.md            # Technical submission report (800-word limit at release)
-├── pyproject.toml           # Project metadata and pytest configuration
-├── requirements.in          # Top-level backend & testing dependencies
-├── requirements.txt         # Strictly pinned dependency lockfile
-├── .python-version          # Pinned Python 3.12 version
-├── .env.example             # Environment variable template (safe defaults)
-└── .gitignore               # Exclusion rules for secrets, environments, and large binaries
+├── backend/                # FastAPI application, schemas, ingestion, invariants, rules, engine
+├── frontend/               # React + TypeScript compliance and analytics dashboard
+├── ml/                     # Compliance datasets, training pipelines, calibration, and model exports
+├── tests/                  # Unit, integration, invariant, and adversarial test suites
+├── sample_data/            # Sample call payloads and evaluation fixtures
+├── docs/                   # Requirements, compliance policies, invariants, and ADRs
+├── pyproject.toml          # Project metadata and pytest configuration
+├── requirements.in         # Core backend and testing dependencies
+├── requirements.txt        # Pinned dependency lockfile
+├── .env.example            # Environment variable template
+└── SUBMISSION.md           # Technical submission report
 ```
 
 ---
 
-## Git Branch & Commit Strategy
+## Local Development Setup
 
-VIGIL is built incrementally across **24 verified phases** (see [ROADMAP.md](ROADMAP.md)):
+### Prerequisites
+- Python **3.12**
+- Git
 
-- **`main` branch:** Always holds working, tested phase milestones. Broken or untested code is never pushed to `main`.
-- **Feature / Phase branches (optional per phase):** Work can be developed on short-lived branches named `phase/<nn>-<short-name>` (e.g., `phase/04-fastapi-init`) and fast-forward or squash-merged into `main` once tests pass.
-- **Commit convention:** Conventional commit prefixes aligned with the phase schedule (`chore:`, `docs:`, `feat:`, `test:`, `release:`).
-- **Repository hygiene:** Never commit `.env`, API credentials, virtual environments, `node_modules/`, sensitive raw data, or multi-hundred-megabyte model weights.
-
----
-
-## Local Development Setup (Python 3.12)
+### Setup Steps
 
 1. **Create and activate a Python 3.12 virtual environment:**
    ```powershell
    py -3.12 -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
-   *(Linux/macOS: `python3.12 -m venv .venv && source .venv/bin/activate`)*
+   *(Linux / macOS: `python3.12 -m venv .venv && source .venv/bin/activate`)*
 
 2. **Install pinned dependencies:**
    ```powershell
    pip install -r requirements.txt
    ```
-   *(ML dependencies such as `scikit-learn`, `torch`, and `transformers` are deferred to Stage 3.)*
 
-3. **Configure environment variables:**
+3. **Configure local environment variables:**
    ```powershell
    Copy-Item .env.example .env
    ```
 
-4. **Verify the environment:**
+4. **Run the test suite:**
    ```powershell
    pytest
    ```
 
-5. **Run the FastAPI backend locally:**
+5. **Start the FastAPI backend:**
    ```powershell
    uvicorn app.main:app --app-dir backend --reload
    ```
-   Health endpoints: `GET /health` and `GET /api/v1/health`.
+   Verify service health:
+   - `GET http://127.0.0.1:8000/health`
+   - `GET http://127.0.0.1:8000/api/v1/health`
+
+   Expected response:
+   ```json
+   {
+     "status": "healthy",
+     "application": "VIGIL",
+     "version": "1.0.0"
+   }
+   ```
 
 ---
 
-## Current Status
+## Documentation
 
-- **Phase 1 (Repository Initialization):** Complete — directory structure, `.gitignore`, project documentation, and Git initialization.
-- **Phase 2 (Python Environment & Dependency Management):** Complete — Python 3.12 `.venv`, pinned `requirements.txt` (`requirements.in` + `pyproject.toml`), `.env.example`, and environment verification tests.
-- **Phase 3 (Requirements Engineering & Policy Specification):** Complete — `docs/requirements.md`, `docs/compliance_policies.md` (14 rules), `docs/system_invariants.md` (`INV-001`–`INV-006`, `SYS-001`–`SYS-010`), and `docs/architecture_decisions.md`.
-- **Phase 4 (Backend Architecture & FastAPI Initialization):** Complete — FastAPI app factory, `pydantic-settings`, JSON logging, structured exception handlers, and versioned `/health` & `/api/v1/health` endpoints.
-- **Next:** Phase 5 — Standardized Pydantic transcript, event, call, and audit result schemas (`backend/app/schemas/`).
+- [Software Requirements Specification](docs/requirements.md)
+- [Compliance Policies & Rule Catalog (`POL-001` – `POL-014`)](docs/compliance_policies.md)
+- [System Invariants (`INV-001` – `INV-006`, `SYS-001` – `SYS-010`)](docs/system_invariants.md)
+- [Architecture Decision Records](docs/architecture_decisions.md)

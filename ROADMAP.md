@@ -34,7 +34,7 @@ Every phase ends with:
 - [x] Phase 02: Python Environment & Dependency Management (`chore: configure Python environment and dependencies`)
 - [x] Phase 03: Requirements Engineering & Policy Specification (`docs: define compliance policies and system invariants`)
 - [x] Phase 04: Backend Architecture & FastAPI Initialization (`feat: initialize FastAPI backend architecture`)
-- [ ] Phase 05: Transcript Data Models (`feat: implement transcript and event schemas`)
+- [x] Phase 05: Transcript Data Models (`feat: implement transcript and event schemas`)
 - [ ] Phase 06: Transcript Ingestion API (`feat: implement transcript ingestion API`)
 - [ ] Phase 07: Transcript Normalization & Preprocessing (`feat: implement transcript normalization pipeline`)
 - [ ] Phase 08: Event Validation & Invariant Engine (`feat: implement structured event invariant verification`)
