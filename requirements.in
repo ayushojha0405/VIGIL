@@ -1,5 +1,5 @@
-# VIGIL Phase 2 Core Backend & Testing Dependencies
-# ML dependencies (scikit-learn, torch, transformers, etc.) are deferred to Stage 3.
+# VIGIL Core Backend, Testing, and Stage 3 ML Dependencies
+# Transformer dependencies (torch, transformers) will be added in Phase 12.
 fastapi
 uvicorn[standard]
 pydantic
@@ -11,3 +11,5 @@ celery
 pytest
 httpx
 python-dotenv
+scikit-learn
+joblib
