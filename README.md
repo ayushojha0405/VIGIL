@@ -75,6 +75,12 @@ VIGIL is built incrementally across **24 verified phases** (see [ROADMAP.md](ROA
    pytest
    ```
 
+5. **Run the FastAPI backend locally:**
+   ```powershell
+   uvicorn app.main:app --app-dir backend --reload
+   ```
+   Health endpoints: `GET /health` and `GET /api/v1/health`.
+
 ---
 
 ## Current Status
@@ -82,4 +88,5 @@ VIGIL is built incrementally across **24 verified phases** (see [ROADMAP.md](ROA
 - **Phase 1 (Repository Initialization):** Complete — directory structure, `.gitignore`, project documentation, and Git initialization.
 - **Phase 2 (Python Environment & Dependency Management):** Complete — Python 3.12 `.venv`, pinned `requirements.txt` (`requirements.in` + `pyproject.toml`), `.env.example`, and environment verification tests.
 - **Phase 3 (Requirements Engineering & Policy Specification):** Complete — `docs/requirements.md`, `docs/compliance_policies.md` (14 rules), `docs/system_invariants.md` (`INV-001`–`INV-006`, `SYS-001`–`SYS-010`), and `docs/architecture_decisions.md`.
-- **Next:** Phase 4 — FastAPI backend initialization, settings, structured logging, and health endpoints.
+- **Phase 4 (Backend Architecture & FastAPI Initialization):** Complete — FastAPI app factory, `pydantic-settings`, JSON logging, structured exception handlers, and versioned `/health` & `/api/v1/health` endpoints.
+- **Next:** Phase 5 — Standardized Pydantic transcript, event, call, and audit result schemas (`backend/app/schemas/`).

@@ -1,0 +1,114 @@
+"""FastAPI application factory and ASGI entry point."""
+
+import time
+import uuid
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request, Response, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from .api.router import build_root_router
+from .core.config import Settings, get_settings
+from .core.exceptions import build_error_payload, register_exception_handlers
+from .core.logging import configure_logging, get_logger, request_id_ctx
+
+
+@asynccontextmanager
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Emit startup and shutdown lifecycle logs."""
+    settings: Settings = app.state.settings
+    logger = get_logger("lifecycle")
+    logger.info(
+        "VIGIL backend starting",
+        extra={
+            "application": settings.app_name,
+            "version": settings.app_version,
+            "environment": settings.app_env,
+            "policy_version": settings.default_policy_version,
+        },
+    )
+    yield
+    logger.info("VIGIL backend shutting down")
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    """Create and configure a FastAPI application instance."""
+    active_settings = settings or get_settings()
+    configure_logging(active_settings.log_level)
+    access_logger = get_logger("http")
+
+    application = FastAPI(
+        title=active_settings.app_name,
+        version=active_settings.app_version,
+        description="Voice Integrity, Governance & Invariant Layer (VIGIL) Compliance API",
+        debug=active_settings.debug,
+        lifespan=_lifespan,
+    )
+    application.state.settings = active_settings
+
+    if active_settings.cors_origins:
+        application.add_middleware(
+            CORSMiddleware,
+            allow_origins=active_settings.cors_origins,
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
+
+    @application.middleware("http")
+    async def request_context_middleware(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        incoming_id = request.headers.get("X-Request-ID", "").strip()
+        req_id = incoming_id[:64] if incoming_id else uuid.uuid4().hex
+        token = request_id_ctx.set(req_id)
+        started = time.perf_counter()
+        try:
+            response = await call_next(request)
+        except Exception as exc:
+            duration_ms = round((time.perf_counter() - started) * 1000, 2)
+            access_logger.exception(
+                "Unhandled server exception",
+                extra={
+                    "method": request.method,
+                    "path": request.url.path,
+                    "status_code": status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    "duration_ms": duration_ms,
+                    "exception_type": type(exc).__name__,
+                    "request_id": req_id,
+                },
+            )
+            response = JSONResponse(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                content=build_error_payload(
+                    code="INTERNAL_SERVER_ERROR",
+                    message="An unexpected internal error occurred",
+                ),
+            )
+            response.headers["X-Request-ID"] = req_id
+            return response
+        finally:
+            request_id_ctx.reset(token)
+
+        duration_ms = round((time.perf_counter() - started) * 1000, 2)
+        response.headers["X-Request-ID"] = req_id
+        access_logger.info(
+            "HTTP request completed",
+            extra={
+                "method": request.method,
+                "path": request.url.path,
+                "status_code": response.status_code,
+                "duration_ms": duration_ms,
+                "request_id": req_id,
+            },
+        )
+        return response
+
+    register_exception_handlers(application)
+    application.include_router(build_root_router(active_settings))
+    return application
+
+
+app = create_app()
