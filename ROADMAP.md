@@ -43,7 +43,7 @@ Every phase ends with:
 - [x] Phase 11: Baseline ML Model (`feat: implement baseline semantic violation classifier`)
 - [x] Phase 12: DeBERTa Model Fine-Tuning (`feat: fine-tune DeBERTa semantic violation classifier`)
 - [x] Phase 13: ML Evaluation & Confidence Calibration (`feat: evaluate and calibrate semantic classifier`)
-- [ ] Phase 14: ML Inference Integration (`feat: integrate semantic ML inference into auditor`)
+- [x] Phase 14: ML Inference Integration (`feat: integrate semantic ML inference into auditor`)
 - [ ] Phase 15: Unified Audit Pipeline (`feat: implement unified hybrid audit pipeline`)
 - [ ] Phase 16: PostgreSQL Database Integration (`feat: integrate PostgreSQL audit persistence`)
 - [ ] Phase 17: Redis & Celery Background Processing (`feat: implement asynchronous audit processing`)

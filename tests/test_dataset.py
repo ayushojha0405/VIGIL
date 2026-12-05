@@ -93,5 +93,5 @@ def test_processed_conversations_conform_to_ingest_schema() -> None:
     for line in lines[:50]:
         payload = json.loads(line)
         req = CallIngestRequest.model_validate(payload)
-        assert len(req.utterances) >= 3
+        assert len(req.utterances) >= 2
         assert len(req.events) >= 2

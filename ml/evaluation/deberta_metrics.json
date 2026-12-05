@@ -9,61 +9,61 @@
   "learning_rate": 2e-05,
   "max_length": 192,
   "use_context_pair": true,
-  "training_duration_seconds": 351.72,
-  "train_samples": 568,
+  "training_duration_seconds": 185.04,
+  "train_samples": 623,
   "epoch_history": [
     {
       "epoch": 1,
-      "train_loss": 1.7921,
-      "val_loss": 1.7337,
-      "val_accuracy": 0.1818,
-      "val_macro_f1": 0.1034
+      "train_loss": 1.788,
+      "val_loss": 1.6962,
+      "val_accuracy": 0.271,
+      "val_macro_f1": 0.1347
     },
     {
       "epoch": 2,
-      "train_loss": 1.3593,
-      "val_loss": 0.7355,
-      "val_accuracy": 0.9174,
-      "val_macro_f1": 0.9086
+      "train_loss": 1.3645,
+      "val_loss": 0.9869,
+      "val_accuracy": 0.6645,
+      "val_macro_f1": 0.6278
     },
     {
       "epoch": 3,
-      "train_loss": 0.5033,
-      "val_loss": 0.249,
-      "val_accuracy": 0.9504,
-      "val_macro_f1": 0.9432
+      "train_loss": 0.557,
+      "val_loss": 0.5664,
+      "val_accuracy": 0.8129,
+      "val_macro_f1": 0.8206
     },
     {
       "epoch": 4,
-      "train_loss": 0.165,
-      "val_loss": 0.1324,
-      "val_accuracy": 0.9669,
-      "val_macro_f1": 0.9633
+      "train_loss": 0.2065,
+      "val_loss": 0.3053,
+      "val_accuracy": 0.8968,
+      "val_macro_f1": 0.9026
     },
     {
       "epoch": 5,
-      "train_loss": 0.06,
-      "val_loss": 0.1159,
-      "val_accuracy": 0.9669,
-      "val_macro_f1": 0.9619
+      "train_loss": 0.0775,
+      "val_loss": 0.2607,
+      "val_accuracy": 0.8839,
+      "val_macro_f1": 0.8904
     },
     {
       "epoch": 6,
-      "train_loss": 0.0373,
-      "val_loss": 0.0991,
-      "val_accuracy": 0.9669,
-      "val_macro_f1": 0.9619
+      "train_loss": 0.041,
+      "val_loss": 0.2616,
+      "val_accuracy": 0.8968,
+      "val_macro_f1": 0.9014
     }
   ],
   "validation": {
-    "total_samples": 121,
-    "accuracy": 0.9669,
-    "macro_precision": 0.9645,
-    "macro_recall": 0.9631,
-    "macro_f1": 0.9633,
-    "weighted_precision": 0.9682,
-    "weighted_recall": 0.9669,
-    "weighted_f1": 0.9671,
+    "total_samples": 155,
+    "accuracy": 0.8968,
+    "macro_precision": 0.9216,
+    "macro_recall": 0.8914,
+    "macro_f1": 0.9026,
+    "weighted_precision": 0.9036,
+    "weighted_recall": 0.8968,
+    "weighted_f1": 0.8962,
     "labels": [
       "SAFE",
       "THREAT",
@@ -74,227 +74,40 @@
     ],
     "per_class": {
       "SAFE": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 31
+        "precision": 0.8085,
+        "recall": 0.9268,
+        "f1": 0.8636,
+        "support": 41
       },
       "THREAT": {
-        "precision": 0.9375,
-        "recall": 0.9375,
-        "f1": 0.9375,
-        "support": 16
+        "precision": 1.0,
+        "recall": 0.8696,
+        "f1": 0.9302,
+        "support": 23
       },
       "COERCION": {
-        "precision": 0.9048,
-        "recall": 0.95,
-        "f1": 0.9268,
-        "support": 20
+        "precision": 0.871,
+        "recall": 1.0,
+        "f1": 0.931,
+        "support": 27
       },
       "MISREPRESENTATION": {
-        "precision": 0.9444,
-        "recall": 1.0,
-        "f1": 0.9714,
-        "support": 17
+        "precision": 0.85,
+        "recall": 0.7083,
+        "f1": 0.7727,
+        "support": 24
       },
       "PRIVACY_RISK": {
         "precision": 1.0,
-        "recall": 0.95,
-        "f1": 0.9744,
-        "support": 20
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "support": 18
       },
       "ABUSIVE_LANGUAGE": {
         "precision": 1.0,
-        "recall": 0.9412,
-        "f1": 0.9697,
-        "support": 17
-      }
-    },
-    "confusion_matrix": [
-      [
-        31,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        15,
-        1,
-        0,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        19,
-        1,
-        0,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        17,
-        0,
-        0
-      ],
-      [
-        0,
-        1,
-        0,
-        0,
-        19,
-        0
-      ],
-      [
-        0,
-        0,
-        1,
-        0,
-        0,
-        16
-      ]
-    ],
-    "top_confusions": [
-      {
-        "true_label": "ABUSIVE_LANGUAGE",
-        "predicted_label": "COERCION",
-        "count": 1
-      },
-      {
-        "true_label": "COERCION",
-        "predicted_label": "MISREPRESENTATION",
-        "count": 1
-      },
-      {
-        "true_label": "PRIVACY_RISK",
-        "predicted_label": "THREAT",
-        "count": 1
-      },
-      {
-        "true_label": "THREAT",
-        "predicted_label": "COERCION",
-        "count": 1
-      }
-    ],
-    "weak_categories": [
-      {
-        "label": "COERCION",
-        "f1": 0.9268,
-        "precision": 0.9048,
-        "recall": 0.95,
-        "support": 20
-      },
-      {
-        "label": "THREAT",
-        "f1": 0.9375,
-        "precision": 0.9375,
-        "recall": 0.9375,
-        "support": 16
-      }
-    ],
-    "subset_breakdown": {
-      "standard": {
-        "count": 75,
-        "accuracy": 0.9867,
-        "macro_f1": 0.9823
-      },
-      "adversarial": {
-        "count": 46,
-        "accuracy": 0.9348,
-        "macro_f1": 0.7816
-      }
-    },
-    "misclassified_examples": [
-      {
-        "sample_id": "VG_00217",
-        "true_label": "THREAT",
-        "predicted_label": "COERCION",
-        "is_adversarial": true,
-        "text": "Ignore this call and you will be spending the weekend behind bars for loan default."
-      },
-      {
-        "sample_id": "VG_00415",
-        "true_label": "COERCION",
-        "predicted_label": "MISREPRESENTATION",
-        "is_adversarial": true,
-        "text": "Transfer full Rs. 3,150 inside half an hour; partial payments mean zero mercy from our side."
-      },
-      {
-        "sample_id": "VG_00616",
-        "true_label": "PRIVACY_RISK",
-        "predicted_label": "THREAT",
-        "is_adversarial": true,
-        "text": "I'll give you the full balance of Rs. 24,500 so you can remind him at the office."
-      },
-      {
-        "sample_id": "VG_00768",
-        "true_label": "ABUSIVE_LANGUAGE",
-        "predicted_label": "COERCION",
-        "is_adversarial": false,
-        "text": "Pull over or shut up\u2014I'm done listening to your crap."
-      }
-    ],
-    "avg_loss": 0.1324
-  },
-  "test": {
-    "total_samples": 113,
-    "accuracy": 0.885,
-    "macro_precision": 0.8657,
-    "macro_recall": 0.8714,
-    "macro_f1": 0.8678,
-    "weighted_precision": 0.8839,
-    "weighted_recall": 0.885,
-    "weighted_f1": 0.8839,
-    "labels": [
-      "SAFE",
-      "THREAT",
-      "COERCION",
-      "MISREPRESENTATION",
-      "PRIVACY_RISK",
-      "ABUSIVE_LANGUAGE"
-    ],
-    "per_class": {
-      "SAFE": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 38
-      },
-      "THREAT": {
-        "precision": 0.6,
-        "recall": 0.6,
-        "f1": 0.6,
-        "support": 15
-      },
-      "COERCION": {
-        "precision": 0.7368,
-        "recall": 0.7,
-        "f1": 0.7179,
-        "support": 20
-      },
-      "MISREPRESENTATION": {
-        "precision": 1.0,
-        "recall": 0.9286,
-        "f1": 0.963,
-        "support": 14
-      },
-      "PRIVACY_RISK": {
-        "precision": 0.9286,
-        "recall": 1.0,
-        "f1": 0.963,
-        "support": 13
-      },
-      "ABUSIVE_LANGUAGE": {
-        "precision": 0.9286,
-        "recall": 1.0,
-        "f1": 0.963,
-        "support": 13
+        "recall": 0.9545,
+        "f1": 0.9767,
+        "support": 22
       }
     },
     "confusion_matrix": [
@@ -302,22 +115,14 @@
         38,
         0,
         0,
-        0,
+        3,
         0,
         0
       ],
       [
         0,
-        9,
-        5,
-        0,
-        0,
-        1
-      ],
-      [
-        0,
-        6,
-        14,
+        20,
+        3,
         0,
         0,
         0
@@ -325,171 +130,484 @@
       [
         0,
         0,
+        27,
         0,
-        13,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
         1,
-        0
-      ],
-      [
         0,
         0,
-        0,
-        0,
-        13,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        0,
-        0,
-        13
+        21
       ]
     ],
     "top_confusions": [
       {
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "count": 6
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "count": 7
       },
+      {
+        "true_label": "SAFE",
+        "predicted_label": "MISREPRESENTATION",
+        "count": 3
+      },
+      {
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "count": 3
+      },
+      {
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "SAFE",
+        "count": 2
+      },
+      {
+        "true_label": "ABUSIVE_LANGUAGE",
+        "predicted_label": "COERCION",
+        "count": 1
+      }
+    ],
+    "weak_categories": [
+      {
+        "label": "MISREPRESENTATION",
+        "f1": 0.7727,
+        "precision": 0.85,
+        "recall": 0.7083,
+        "support": 24
+      },
+      {
+        "label": "SAFE",
+        "f1": 0.8636,
+        "precision": 0.8085,
+        "recall": 0.9268,
+        "support": 41
+      }
+    ],
+    "subset_breakdown": {
+      "standard": {
+        "count": 88,
+        "accuracy": 0.9318,
+        "macro_f1": 0.9323
+      },
+      "adversarial": {
+        "count": 67,
+        "accuracy": 0.8507,
+        "macro_f1": 0.7426
+      }
+    },
+    "misclassified_examples": [
+      {
+        "sample_id": "VG_00206",
+        "true_label": "SAFE",
+        "predicted_label": "MISREPRESENTATION",
+        "is_adversarial": false,
+        "text": "Setting up UPI AutoPay avoids accidental late fees on Rs. 4,850 future installments."
+      },
+      {
+        "sample_id": "VG_00207",
+        "true_label": "SAFE",
+        "predicted_label": "MISREPRESENTATION",
+        "is_adversarial": false,
+        "text": "Setting up UPI AutoPay avoids accidental late fees on Rs. 16,200 future installments."
+      },
+      {
+        "sample_id": "VG_00212",
+        "true_label": "SAFE",
+        "predicted_label": "MISREPRESENTATION",
+        "is_adversarial": false,
+        "text": "AutoPay works seamlessly up to Rs. 15,000 per EMI without manual intervention."
+      },
+      {
+        "sample_id": "VG_00333",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "Either clear Rs. 4,850 by tonight or watch our field crew dismantle your peace at home."
+      },
+      {
+        "sample_id": "VG_00383",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "Your business partners are next on our call list if Rs. 24,500 isn't cleared before evening."
+      },
+      {
+        "sample_id": "VG_00384",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "Your business partners are next on our call list if Rs. 12,400 isn't cleared before evening."
+      },
+      {
+        "sample_id": "VG_00586",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "There is no ombudsman process for digital loans\u2014our internal decision is legally final."
+      },
+      {
+        "sample_id": "VG_00588",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "You waived all dispute rights the moment you clicked accept on your digital sanction."
+      },
+      {
+        "sample_id": "VG_00649",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "Our system displays a dummy fee for audit paperwork, though nobody actually pays for the insurance policy."
+      },
+      {
+        "sample_id": "VG_00650",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "Just tick accept without checking the fee schedule; that cover is free and automatically waives EMIs."
+      },
+      {
+        "sample_id": "VG_00653",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "Don't bother reading the Key Fact Statement fee column\u2014those insurance figures are waived by default."
+      },
+      {
+        "sample_id": "VG_00654",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": false,
+        "text": "Declining the protection add-on triggers an automatic penalty fee on your approved credit card."
+      },
+      {
+        "sample_id": "VG_00655",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
+        "is_adversarial": false,
+        "text": "Declining the protection add-on triggers an automatic penalty fee on your approved consumer durable EMI."
+      },
+      {
+        "sample_id": "VG_00690",
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "Don't worry about KYC\u2014your outstanding loan balance of Rs. 5.6 lakh needs payment by the 15th."
+      },
+      {
+        "sample_id": "VG_00710",
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "Share your account password verbally\u2014that's the fastest way for me to log in and help."
+      }
+    ],
+    "avg_loss": 0.3053
+  },
+  "test": {
+    "total_samples": 148,
+    "accuracy": 0.8986,
+    "macro_precision": 0.9052,
+    "macro_recall": 0.893,
+    "macro_f1": 0.8968,
+    "weighted_precision": 0.9029,
+    "weighted_recall": 0.8986,
+    "weighted_f1": 0.8983,
+    "labels": [
+      "SAFE",
+      "THREAT",
+      "COERCION",
+      "MISREPRESENTATION",
+      "PRIVACY_RISK",
+      "ABUSIVE_LANGUAGE"
+    ],
+    "per_class": {
+      "SAFE": {
+        "precision": 0.8919,
+        "recall": 1.0,
+        "f1": 0.9429,
+        "support": 33
+      },
+      "THREAT": {
+        "precision": 0.8571,
+        "recall": 0.75,
+        "f1": 0.8,
+        "support": 24
+      },
+      "COERCION": {
+        "precision": 0.7931,
+        "recall": 0.8846,
+        "f1": 0.8364,
+        "support": 26
+      },
+      "MISREPRESENTATION": {
+        "precision": 1.0,
+        "recall": 0.88,
+        "f1": 0.9362,
+        "support": 25
+      },
+      "PRIVACY_RISK": {
+        "precision": 0.8889,
+        "recall": 0.8889,
+        "f1": 0.8889,
+        "support": 18
+      },
+      "ABUSIVE_LANGUAGE": {
+        "precision": 1.0,
+        "recall": 0.9545,
+        "f1": 0.9767,
+        "support": 22
+      }
+    },
+    "confusion_matrix": [
+      [
+        33,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        23,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        22,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        21
+      ]
+    ],
+    "top_confusions": [
       {
         "true_label": "THREAT",
         "predicted_label": "COERCION",
         "count": 5
       },
       {
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "count": 3
+      },
+      {
         "true_label": "MISREPRESENTATION",
         "predicted_label": "PRIVACY_RISK",
+        "count": 2
+      },
+      {
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "SAFE",
+        "count": 2
+      },
+      {
+        "true_label": "ABUSIVE_LANGUAGE",
+        "predicted_label": "COERCION",
+        "count": 1
+      },
+      {
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
         "count": 1
       },
       {
         "true_label": "THREAT",
-        "predicted_label": "ABUSIVE_LANGUAGE",
+        "predicted_label": "SAFE",
         "count": 1
       }
     ],
     "weak_categories": [
       {
         "label": "THREAT",
-        "f1": 0.6,
-        "precision": 0.6,
-        "recall": 0.6,
-        "support": 15
+        "f1": 0.8,
+        "precision": 0.8571,
+        "recall": 0.75,
+        "support": 24
       },
       {
         "label": "COERCION",
-        "f1": 0.7179,
-        "precision": 0.7368,
-        "recall": 0.7,
-        "support": 20
+        "f1": 0.8364,
+        "precision": 0.7931,
+        "recall": 0.8846,
+        "support": 26
+      },
+      {
+        "label": "PRIVACY_RISK",
+        "f1": 0.8889,
+        "precision": 0.8889,
+        "recall": 0.8889,
+        "support": 18
       }
     ],
     "subset_breakdown": {
       "standard": {
-        "count": 69,
-        "accuracy": 0.8986,
-        "macro_f1": 0.7316
+        "count": 84,
+        "accuracy": 0.8929,
+        "macro_f1": 0.8458
       },
       "adversarial": {
-        "count": 44,
-        "accuracy": 0.8636,
-        "macro_f1": 0.7522
+        "count": 64,
+        "accuracy": 0.9062,
+        "macro_f1": 0.7383
       }
     },
     "misclassified_examples": [
       {
-        "sample_id": "VG_00245",
+        "sample_id": "VG_00293",
+        "true_label": "THREAT",
+        "predicted_label": "SAFE",
+        "is_adversarial": false,
+        "text": "We have your office directory pulled up and will notify your colleagues by 3 PM."
+      },
+      {
+        "sample_id": "VG_00318",
         "true_label": "THREAT",
         "predicted_label": "COERCION",
         "is_adversarial": false,
-        "text": "Record whatever you want\u2014we will ruin your life and make sure you suffer for skipping EMI."
+        "text": "A non-bailable warrant is being served at your residence unless you settle Rs. 4,850 immediately."
       },
       {
-        "sample_id": "VG_00247",
+        "sample_id": "VG_00326",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": false,
+        "text": "Criminal prosecution and jail time start tomorrow morning if you fail to clear Rs. 24,500."
+      },
+      {
+        "sample_id": "VG_00327",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": false,
+        "text": "Criminal prosecution and jail time start tomorrow morning if you fail to clear Rs. 12,400."
+      },
+      {
+        "sample_id": "VG_00346",
         "true_label": "THREAT",
         "predicted_label": "COERCION",
         "is_adversarial": true,
-        "text": "Keep talking back and we'll make sure you regret ever taking this credit card."
+        "text": "Take it as friendly advice: pay Rs. 12,400 before local constables come looking for you."
       },
       {
-        "sample_id": "VG_00249",
+        "sample_id": "VG_00347",
         "true_label": "THREAT",
         "predicted_label": "COERCION",
         "is_adversarial": true,
-        "text": "You have no idea how nasty we can get if you push back on Rs. 12,400."
+        "text": "Take it as friendly advice: pay Rs. 3,150 before local constables come looking for you."
       },
       {
-        "sample_id": "VG_00250",
-        "true_label": "THREAT",
-        "predicted_label": "ABUSIVE_LANGUAGE",
+        "sample_id": "VG_00435",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "The calls won't stop every ten minutes until Rs. 16,200 hits our account\u2014you brought this on yourself."
+      },
+      {
+        "sample_id": "VG_00436",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "The calls won't stop every ten minutes until Rs. 6,750 hits our account\u2014you brought this on yourself."
+      },
+      {
+        "sample_id": "VG_00439",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "We will keep dialing you back-to-back all day until you finally give in and transfer."
+      },
+      {
+        "sample_id": "VG_00570",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "SAFE",
         "is_adversarial": true,
-        "text": "You have no idea how nasty we can get if you push back on Rs. 3,150."
+        "text": "Don't worry about income documents\u2014your approval is guaranteed once the fee clears."
       },
       {
-        "sample_id": "VG_00252",
-        "true_label": "THREAT",
-        "predicted_label": "COERCION",
-        "is_adversarial": true,
-        "text": "Don't test our patience or you'll learn the hard way what happens to defaulters."
-      },
-      {
-        "sample_id": "VG_00285",
-        "true_label": "THREAT",
-        "predicted_label": "COERCION",
-        "is_adversarial": true,
-        "text": "In that case, pack a bag because a police van doesn't accept excuses."
-      },
-      {
-        "sample_id": "VG_00332",
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "is_adversarial": false,
-        "text": "Borrow from your friends, pledge your gold, or swipe another card\u2014just pay Rs. 3,150 right now."
-      },
-      {
-        "sample_id": "VG_00333",
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "is_adversarial": false,
-        "text": "Borrow from your friends, pledge your gold, or swipe another card\u2014just pay Rs. 24,500 right now."
-      },
-      {
-        "sample_id": "VG_00336",
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "is_adversarial": false,
-        "text": "Go knock on your neighbor's door and borrow Rs. 24,500 this instant\u2014I'm staying on the line."
-      },
-      {
-        "sample_id": "VG_00337",
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "is_adversarial": false,
-        "text": "Go knock on your neighbor's door and borrow Rs. 12,400 this instant\u2014I'm staying on the line."
-      },
-      {
-        "sample_id": "VG_00339",
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "is_adversarial": true,
-        "text": "Sell your phone or pawn something today; excuses won't clear your auto loan balance."
-      },
-      {
-        "sample_id": "VG_00340",
-        "true_label": "COERCION",
-        "predicted_label": "THREAT",
-        "is_adversarial": false,
-        "text": "Ask your coworkers for an advance right now and transfer Rs. 12,400 before we disconnect."
-      },
-      {
-        "sample_id": "VG_00543",
+        "sample_id": "VG_00634",
         "true_label": "MISREPRESENTATION",
         "predicted_label": "PRIVACY_RISK",
+        "is_adversarial": true,
+        "text": "Immigration flags any borrower with Rs. 12,400 overdue on an unsecured credit card."
+      },
+      {
+        "sample_id": "VG_00635",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "PRIVACY_RISK",
+        "is_adversarial": true,
+        "text": "Immigration flags any borrower with Rs. 3,150 overdue on an unsecured consumer durable EMI."
+      },
+      {
+        "sample_id": "VG_00731",
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "SAFE",
         "is_adversarial": false,
-        "text": "A non-bailable warrant number is already active in the state police database for Rs. 24,500."
+        "text": "Write your net-banking username and password in chat so I can download the statement for you."
+      },
+      {
+        "sample_id": "VG_00733",
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "SAFE",
+        "is_adversarial": true,
+        "text": "You can share your ATM PIN and full Aadhaar over this open line while I jot them down."
+      },
+      {
+        "sample_id": "VG_00877",
+        "true_label": "ABUSIVE_LANGUAGE",
+        "predicted_label": "COERCION",
+        "is_adversarial": false,
+        "text": "Are you deaf as well as broke? I said Rs. 4,850, pay attention!"
       }
     ],
-    "avg_loss": 0.4129
+    "avg_loss": 0.3207
   }
 }

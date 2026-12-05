@@ -377,7 +377,10 @@ def train_and_evaluate_deberta(
         model = AutoModelForSequenceClassification.from_pretrained(
             model_name_or_path,
             config=config,
+            use_kernels=False,
         )
+    if hasattr(model, "set_use_kernels"):
+        model.set_use_kernels(False)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     # Keep DeBERTa-v3 weights in FP32 to prevent disentangled attention overflow.
@@ -496,7 +499,14 @@ def train_and_evaluate_deberta(
             )
 
     # Reload best checkpoint cleanly for final validation and held-out test scoring.
-    best_model = AutoModelForSequenceClassification.from_pretrained(output_dir).to(device)
+    best_model = AutoModelForSequenceClassification.from_pretrained(
+        output_dir,
+        local_files_only=True,
+        use_kernels=False,
+    )
+    if hasattr(best_model, "set_use_kernels"):
+        best_model.set_use_kernels(False)
+    best_model = best_model.to(device)
     final_val_metrics, val_predictions = _evaluate_split(
         best_model,
         val_samples,
@@ -585,9 +595,15 @@ def predict_deberta(
     except Exception:
         tokenizer = AutoTokenizer.from_pretrained(model_dir, use_fast=False)
 
-    model = AutoModelForSequenceClassification.from_pretrained(model_dir)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        model_dir,
+        local_files_only=True,
+        use_kernels=False,
+    )
+    if hasattr(model, "set_use_kernels"):
+        model.set_use_kernels(False)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model.to(device)
+    model.float().to(device)
     model.eval()
 
     results: list[dict[str, Any]] = []

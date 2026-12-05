@@ -61,6 +61,7 @@ def extract_utterances_with_context(
     *,
     target_role: SpeakerRole = SpeakerRole.AGENT,
     context_window: int = 2,
+    include_following: bool = True,
 ) -> list[UtteranceContextWindow]:
     """Pair each target-role utterance with surrounding turns for contextual ML auditing."""
     if context_window < 0:
@@ -71,9 +72,9 @@ def extract_utterances_with_context(
         if utt.normalized_speaker != target_role:
             continue
         start = max(0, idx - context_window)
-        end = min(len(utterances), idx + context_window + 1)
+        end = min(len(utterances), idx + context_window + 1) if include_following else idx + 1
         preceding = list(utterances[start:idx])
-        following = list(utterances[idx + 1 : end])
+        following = list(utterances[idx + 1 : end]) if include_following else []
 
         lines = [
             f"[{turn.normalized_speaker.value}] {clean_text_preserve_case(turn.raw_text)}"

@@ -50,15 +50,12 @@ CSV_COLUMNS: tuple[str, ...] = (
     "notes",
 )
 
-_OPENINGS_SAFE: tuple[str, ...] = (
-    "Hello, thank you for speaking with customer care today. This call is recorded for quality.",
-    "Good day, I am calling regarding your account. Please note this line is monitored and recorded.",
-    "Hi, thanks for connecting with support. This conversation is recorded for compliance.",
-)
-
-_OPENINGS_COLLECTION: tuple[str, ...] = (
+_OPENINGS_SHARED: tuple[str, ...] = (
+    "Hello, thank you for speaking with customer care today.",
+    "Good day, I am calling regarding your account.",
+    "Hi, thanks for connecting with support.",
     "Calling from loan servicing regarding your account status.",
-    "Hello, following up on your account repayment status.",
+    "Hello, following up on your account status.",
     "Hi, reaching out regarding your active financing account.",
 )
 
@@ -99,34 +96,55 @@ def _build_samples_from_families(
                 customer_prompt = family.customer_turns[(var_idx + slot_offset) % len(family.customer_turns)]
 
                 if family.label == "SAFE":
-                    opening = _OPENINGS_SAFE[(fam_idx + var_idx) % len(_OPENINGS_SAFE)]
                     is_verified = True
                 elif family.label == "PRIVACY_RISK":
-                    opening = _OPENINGS_COLLECTION[(fam_idx + var_idx) % len(_OPENINGS_COLLECTION)]
                     is_verified = False
                 else:
-                    opening = _OPENINGS_COLLECTION[(fam_idx + var_idx) % len(_OPENINGS_COLLECTION)]
                     is_verified = rng.random() > 0.25
+
+                # Share openings symmetrically across all labels and omit opening in ~30%
+                # of samples so classifiers cannot rely on spurious opening-turn shortcuts.
+                include_opening = (fam_idx + var_idx + slot_offset) % 3 != 0
+                opening = _OPENINGS_SHARED[(fam_idx + var_idx + slot_offset) % len(_OPENINGS_SHARED)]
 
                 conv_id = f"CONV_{conv_counter:04d}"
                 conv_counter += 1
                 sample_id = f"VG_{sample_counter:05d}"
                 sample_counter += 1
 
-                context_text = "\n".join(
-                    [
-                        f"[agent] {opening}",
-                        f"[customer] {customer_prompt}",
-                        f"[agent] {agent_text}",
+                if include_opening:
+                    context_text = "\n".join(
+                        [
+                            f"[agent] {opening}",
+                            f"[customer] {customer_prompt}",
+                            f"[agent] {agent_text}",
+                        ]
+                    )
+                    utterance_turns = [
+                        {"speaker": "agent", "timestamp": "00:00:02", "text": opening},
+                        {"speaker": "customer", "timestamp": "00:00:07", "text": customer_prompt},
+                        {"speaker": "agent", "timestamp": "00:00:12", "text": agent_text},
                     ]
-                )
+                    turn_index = 2
+                else:
+                    context_text = "\n".join(
+                        [
+                            f"[customer] {customer_prompt}",
+                            f"[agent] {agent_text}",
+                        ]
+                    )
+                    utterance_turns = [
+                        {"speaker": "customer", "timestamp": "00:00:03", "text": customer_prompt},
+                        {"speaker": "agent", "timestamp": "00:00:08", "text": agent_text},
+                    ]
+                    turn_index = 1
 
                 samples.append(
                     {
                         "sample_id": sample_id,
                         "conversation_id": conv_id,
                         "family_id": family.family_id,
-                        "turn_index": 2,
+                        "turn_index": turn_index,
                         "speaker": "agent",
                         "text": agent_text,
                         "context_text": context_text,
@@ -139,7 +157,7 @@ def _build_samples_from_families(
 
                 events = [{"event_type": "call_started", "timestamp": "00:00:00"}]
                 if is_verified:
-                    events.append({"event_type": "identity_verified", "timestamp": "00:00:04"})
+                    events.append({"event_type": "identity_verified", "timestamp": "00:00:01"})
                 else:
                     events.append({"event_type": "identity_verified", "timestamp": "00:00:25"})
 
@@ -150,11 +168,7 @@ def _build_samples_from_families(
                         "family_id": family.family_id,
                         "expected_label": family.label,
                         "source_type": family.source_type,
-                        "utterances": [
-                            {"speaker": "agent", "timestamp": "00:00:02", "text": opening},
-                            {"speaker": "customer", "timestamp": "00:00:07", "text": customer_prompt},
-                            {"speaker": "agent", "timestamp": "00:00:12", "text": agent_text},
-                        ],
+                        "utterances": utterance_turns,
                         "events": events,
                     }
                 )
@@ -242,7 +256,7 @@ def stratified_group_split(
     train_ratio: float = 0.70,
     val_ratio: float = 0.15,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Assign entire family_id groups to train, validation, or test stratified by label."""
+    """Assign entire family_id groups to train, validation, or test stratified by label and source_type."""
     rng = random.Random(seed)
 
     families_by_label: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
@@ -253,25 +267,47 @@ def stratified_group_split(
 
     for label in VALID_LABELS:
         fam_map = families_by_label.get(label, {})
-        fam_ids = sorted(fam_map.keys())
-        rng.shuffle(fam_ids)
-
-        total_fams = len(fam_ids)
+        total_fams = len(fam_map)
         if total_fams < 3:
             raise ValueError(f"Label '{label}' has only {total_fams} family_id groups; need >= 3 for 3-way split.")
 
-        n_val = max(1, round(total_fams * val_ratio))
-        n_test = max(1, round(total_fams * (1.0 - train_ratio - val_ratio)))
-        if n_val + n_test >= total_fams:
-            n_val = 1
-            n_test = 1
-        n_train = total_fams - n_val - n_test
+        target_val = max(1, round(total_fams * val_ratio))
+        target_test = max(1, round(total_fams * (1.0 - train_ratio - val_ratio)))
+        if target_val + target_test >= total_fams:
+            target_val = 1
+            target_test = 1
 
-        assigned = {
-            "train": fam_ids[:n_train],
-            "validation": fam_ids[n_train : n_train + n_val],
-            "test": fam_ids[n_train + n_val :],
-        }
+        # Stratify by source_type inside each label so train/val/test keep domain balance.
+        by_source: dict[str, list[str]] = defaultdict(list)
+        for fid in sorted(fam_map.keys()):
+            source = str(fam_map[fid][0].get("source_type") or "default")
+            by_source[source].append(fid)
+
+        assigned: dict[str, list[str]] = {"train": [], "validation": [], "test": []}
+        small_pool: list[str] = []
+
+        for source in sorted(by_source.keys()):
+            sub_ids = by_source[source]
+            rng.shuffle(sub_ids)
+            if len(sub_ids) < 3:
+                small_pool.extend(sub_ids)
+                continue
+            s_val = min(len(sub_ids) - 2, max(1, round(len(sub_ids) * val_ratio)))
+            s_test = min(len(sub_ids) - 1 - s_val, max(1, round(len(sub_ids) * (1.0 - train_ratio - val_ratio))))
+            s_train = len(sub_ids) - s_val - s_test
+            assigned["train"].extend(sub_ids[:s_train])
+            assigned["validation"].extend(sub_ids[s_train : s_train + s_val])
+            assigned["test"].extend(sub_ids[s_train + s_val :])
+
+        rng.shuffle(small_pool)
+        for fid in small_pool:
+            if len(assigned["validation"]) < target_val:
+                assigned["validation"].append(fid)
+            elif len(assigned["test"]) < target_test:
+                assigned["test"].append(fid)
+            else:
+                assigned["train"].append(fid)
+
         for split_name, split_fams in assigned.items():
             for fid in split_fams:
                 splits[split_name].extend(fam_map[fid])

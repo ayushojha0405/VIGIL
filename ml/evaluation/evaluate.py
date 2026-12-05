@@ -160,7 +160,7 @@ def render_evaluation_report(summary: dict[str, Any]) -> str:
         "",
         "## 1. Held-Out Test Performance Summary",
         "",
-        "| Metric | Validation (`n=121`) | Test (`n=113`) |",
+        f"| Metric | Validation (`n={val_cm['total_samples']}`) | Test (`n={test_cm['total_samples']}`) |",
         "| :--- | ---: | ---: |",
         f"| **Accuracy** | {val_cm['accuracy']:.4f} | {test_cm['accuracy']:.4f} |",
         f"| **Macro Precision** | {val_cm['macro_precision']:.4f} | {test_cm['macro_precision']:.4f} |",

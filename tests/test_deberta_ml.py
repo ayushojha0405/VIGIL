@@ -152,8 +152,8 @@ def test_saved_deberta_artifacts_and_comparison_report() -> None:
     assert metrics["test"]["macro_f1"] > 0.75
 
     preds_bundle = json.loads(DEFAULT_DEBERTA_PREDICTIONS_PATH.read_text(encoding="utf-8"))
-    assert len(preds_bundle["validation"]) == 121
-    assert len(preds_bundle["test"]) == 113
+    assert len(preds_bundle["validation"]) == 155
+    assert len(preds_bundle["test"]) == 148
 
     report_text = DEFAULT_COMPARISON_REPORT_PATH.read_text(encoding="utf-8")
     assert "TF-IDF + Logistic Regression (Baseline)" in report_text

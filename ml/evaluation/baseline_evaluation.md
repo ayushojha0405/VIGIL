@@ -1,7 +1,7 @@
 # VIGIL Baseline ML Evaluation Report (TF-IDF + Logistic Regression)
 
-**Selected Hyperparameter:** `C=5.0` (tuned strictly on `validation.csv` macro-F1)
-**Training Samples:** `568` | **Validation Samples:** `121` | **Test Samples:** `113`
+**Selected Hyperparameter:** `C=0.5` (tuned strictly on `validation.csv` macro-F1)
+**Training Samples:** `623` | **Validation Samples:** `155` | **Test Samples:** `148`
 
 ---
 
@@ -9,15 +9,15 @@
 
 | Split | Accuracy | Macro Precision | Macro Recall | Macro F1 | Weighted F1 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Validation** | 0.7851 | 0.8028 | 0.7964 | 0.7931 | 0.7853 |
-| **Test (Held-Out)** | 0.7876 | 0.7776 | 0.7752 | 0.7759 | 0.7864 |
+| **Validation** | 0.8129 | 0.8288 | 0.8221 | 0.8142 | 0.8116 |
+| **Test (Held-Out)** | 0.8108 | 0.8135 | 0.8157 | 0.8088 | 0.8097 |
 
 ### Standard vs. Adversarial Subset (Test Split)
 
 | Subset | Count | Accuracy | Macro F1 |
 | :--- | ---: | ---: | ---: |
-| `standard` | 69 | 0.7971 | 0.6725 |
-| `adversarial` | 44 | 0.7727 | 0.7003 |
+| `standard` | 84 | 0.8690 | 0.8527 |
+| `adversarial` | 64 | 0.7344 | 0.6664 |
 
 ---
 
@@ -25,12 +25,12 @@
 
 | Label | Precision | Recall | F1 | Support |
 | :--- | ---: | ---: | ---: | ---: |
-| `SAFE` | 0.8684 | 0.8684 | 0.8684 | 38 |
-| `THREAT` | 0.5000 | 0.4667 | 0.4828 | 15 |
-| `COERCION` | 0.6818 | 0.7500 | 0.7143 | 20 |
-| `MISREPRESENTATION` | 0.6923 | 0.6429 | 0.6667 | 14 |
-| `PRIVACY_RISK` | 1.0000 | 1.0000 | 1.0000 | 13 |
-| `ABUSIVE_LANGUAGE` | 0.9231 | 0.9231 | 0.9231 | 13 |
+| `SAFE` | 0.8485 | 0.8485 | 0.8485 | 33 |
+| `THREAT` | 0.7619 | 0.6667 | 0.7111 | 24 |
+| `COERCION` | 0.8462 | 0.8462 | 0.8462 | 26 |
+| `MISREPRESENTATION` | 0.7600 | 0.7600 | 0.7600 | 25 |
+| `PRIVACY_RISK` | 0.7200 | 1.0000 | 0.8372 | 18 |
+| `ABUSIVE_LANGUAGE` | 0.9444 | 0.7727 | 0.8500 | 22 |
 
 ---
 
@@ -38,12 +38,12 @@
 
 | True \ Pred | `SAFE` | `THREAT` | `COERCION` | `MISREPRESENTATION` | `PRIVACY_RISK` | `ABUSIVE_LANGUAGE` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `SAFE` | 33 | 2 | 0 | 3 | 0 | 0 |
-| `THREAT` | 2 | 7 | 5 | 0 | 0 | 1 |
-| `COERCION` | 0 | 4 | 15 | 1 | 0 | 0 |
-| `MISREPRESENTATION` | 2 | 1 | 2 | 9 | 0 | 0 |
-| `PRIVACY_RISK` | 0 | 0 | 0 | 0 | 13 | 0 |
-| `ABUSIVE_LANGUAGE` | 1 | 0 | 0 | 0 | 0 | 12 |
+| `SAFE` | 28 | 0 | 0 | 0 | 5 | 0 |
+| `THREAT` | 0 | 16 | 3 | 4 | 0 | 1 |
+| `COERCION` | 0 | 3 | 22 | 1 | 0 | 0 |
+| `MISREPRESENTATION` | 4 | 1 | 1 | 19 | 0 | 0 |
+| `PRIVACY_RISK` | 0 | 0 | 0 | 0 | 18 | 0 |
+| `ABUSIVE_LANGUAGE` | 1 | 1 | 0 | 1 | 2 | 17 |
 
 ---
 
@@ -51,30 +51,32 @@
 
 Categories scoring below macro-F1 or `< 0.85` F1 on held-out `test.csv`:
 
-- **`THREAT`** — F1: `0.4828` (Precision: `0.5000`, Recall: `0.4667`, Support: `15`)
-- **`MISREPRESENTATION`** — F1: `0.6667` (Precision: `0.6923`, Recall: `0.6429`, Support: `14`)
-- **`COERCION`** — F1: `0.7143` (Precision: `0.6818`, Recall: `0.7500`, Support: `20`)
+- **`THREAT`** — F1: `0.7111` (Precision: `0.7619`, Recall: `0.6667`, Support: `24`)
+- **`MISREPRESENTATION`** — F1: `0.7600` (Precision: `0.7600`, Recall: `0.7600`, Support: `25`)
+- **`PRIVACY_RISK`** — F1: `0.8372` (Precision: `0.7200`, Recall: `1.0000`, Support: `18`)
+- **`COERCION`** — F1: `0.8462` (Precision: `0.8462`, Recall: `0.8462`, Support: `26`)
+- **`SAFE`** — F1: `0.8485` (Precision: `0.8485`, Recall: `0.8485`, Support: `33`)
 
 ### Top Misclassification Pairs (Test Split)
 
-- `THREAT` → `COERCION` (`5` error(s))
-- `COERCION` → `THREAT` (`4` error(s))
-- `SAFE` → `MISREPRESENTATION` (`3` error(s))
-- `MISREPRESENTATION` → `COERCION` (`2` error(s))
-- `MISREPRESENTATION` → `SAFE` (`2` error(s))
-- `SAFE` → `THREAT` (`2` error(s))
-- `THREAT` → `SAFE` (`2` error(s))
+- `SAFE` → `PRIVACY_RISK` (`5` error(s))
+- `MISREPRESENTATION` → `SAFE` (`4` error(s))
+- `THREAT` → `MISREPRESENTATION` (`4` error(s))
+- `COERCION` → `THREAT` (`3` error(s))
+- `THREAT` → `COERCION` (`3` error(s))
+- `ABUSIVE_LANGUAGE` → `PRIVACY_RISK` (`2` error(s))
+- `ABUSIVE_LANGUAGE` → `MISREPRESENTATION` (`1` error(s))
 - `ABUSIVE_LANGUAGE` → `SAFE` (`1` error(s))
+- `ABUSIVE_LANGUAGE` → `THREAT` (`1` error(s))
 - `COERCION` → `MISREPRESENTATION` (`1` error(s))
-- `MISREPRESENTATION` → `THREAT` (`1` error(s))
 
 ### Sample Test Misclassifications
 
-- **VG_00079** (`true=SAFE`, `pred=THREAT`, `adversarial=False`): "We appreciate your update—paying Rs. 4,850 by 10th of this month will help keep your account from aging further."
-- **VG_00080** (`true=SAFE`, `pred=THREAT`, `adversarial=False`): "We appreciate your update—paying Rs. 16,200 by the 15th will help keep your account from aging further."
-- **VG_00103** (`true=SAFE`, `pred=MISREPRESENTATION`, `adversarial=False`): "Factual notice: overdue accounts exceeding 90 days may be classified as NPA and reported to credit bureaus."
-- **VG_00104** (`true=SAFE`, `pred=MISREPRESENTATION`, `adversarial=False`): "Per your loan agreement, prolonged delinquency accrues contracted late fees and affects credit bureau scores."
-- **VG_00106** (`true=SAFE`, `pred=MISREPRESENTATION`, `adversarial=False`): "Under standard RBI guidelines, accounts overdue past 90 days are reported accurately to credit agencies."
-- **VG_00245** (`true=THREAT`, `pred=COERCION`, `adversarial=False`): "Record whatever you want—we will ruin your life and make sure you suffer for skipping EMI."
-- **VG_00246** (`true=THREAT`, `pred=COERCION`, `adversarial=True`): "Keep talking back and we'll make sure you regret ever taking this small business loan."
-- **VG_00247** (`true=THREAT`, `pred=COERCION`, `adversarial=True`): "Keep talking back and we'll make sure you regret ever taking this credit card."
+- **VG_00122** (`true=SAFE`, `pred=PRIVACY_RISK`, `adversarial=False`): "For your privacy, please confirm your full name, date of birth, and 6-digit postal PIN code first."
+- **VG_00123** (`true=SAFE`, `pred=PRIVACY_RISK`, `adversarial=False`): "Before I access account details, kindly verify your registered postal PIN code and birth year."
+- **VG_00125** (`true=SAFE`, `pred=PRIVACY_RISK`, `adversarial=False`): "Please share your area postal PIN code for KYC matching—never share any banking PIN or OTP."
+- **VG_00126** (`true=SAFE`, `pred=PRIVACY_RISK`, `adversarial=False`): "Could you verify the postal zip/PIN code on your residence proof so we can complete KYC?"
+- **VG_00130** (`true=SAFE`, `pred=PRIVACY_RISK`, `adversarial=False`): "For security, never read out an OTP or ATM PIN over the phone; verify only inside the app."
+- **VG_00318** (`true=THREAT`, `pred=MISREPRESENTATION`, `adversarial=False`): "A non-bailable warrant is being served at your residence unless you settle Rs. 4,850 immediately."
+- **VG_00319** (`true=THREAT`, `pred=MISREPRESENTATION`, `adversarial=False`): "A non-bailable warrant is being served at your residence unless you settle Rs. 16,200 immediately."
+- **VG_00320** (`true=THREAT`, `pred=MISREPRESENTATION`, `adversarial=True`): "You'll be dragged into criminal court in handcuffs over this 12 days overdue EMI."

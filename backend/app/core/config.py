@@ -32,10 +32,16 @@ class Settings(BaseSettings):
     # Policy & Audit Engine
     default_policy_version: str = "v1.0.0"
     ml_enabled: bool = False
+    ml_backend: Literal["auto", "deberta", "baseline"] = "auto"
     ml_model_name: str = "microsoft/deberta-v3-base"
     ml_model_version: str = "unconfigured"
+    ml_model_dir: str = "ml/models/deberta_v3_compliance"
+    ml_baseline_model_path: str = "ml/models/baseline_tfidf_logreg.joblib"
+    ml_calibration_config_path: str = "ml/evaluation/calibration_config.json"
     ml_confidence_threshold: float = 0.75
     ml_review_threshold: float = 0.45
+    ml_context_window: int = 2
+    ml_batch_size: int = 16
 
     # Database & Async Queue
     database_url: str = "postgresql+psycopg://vigil:vigil_dev_password@localhost:5432/vigil"

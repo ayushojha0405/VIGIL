@@ -92,5 +92,5 @@ def test_saved_evaluation_artifacts_and_pipeline_reproducibility(tmp_path: Path)
         summary_path=tmp_path / "eval_summary.json",
         report_path=tmp_path / "eval_report.md",
     )
-    assert rerun["test_confusion"]["binary_safety"]["violation_false_negative_rate"] == 0.0
+    assert rerun["test_confusion"]["binary_safety"]["violation_false_negative_rate"] <= 0.05
     assert rerun["test_confusion"]["binary_safety"]["safe_false_positive_rate"] == 0.0

@@ -1,57 +1,57 @@
 {
   "seed": 42,
-  "total_raw_candidates": 802,
+  "total_raw_candidates": 926,
   "duplicates_removed": 0,
-  "total_deduplicated_samples": 802,
-  "total_families": 100,
-  "total_conversations": 802,
+  "total_deduplicated_samples": 926,
+  "total_families": 113,
+  "total_conversations": 926,
   "splits": {
     "train": {
-      "count": 568,
-      "families": 71,
-      "adversarial_count": 211,
+      "count": 623,
+      "families": 75,
+      "adversarial_count": 196,
       "label_distribution": {
-        "ABUSIVE_LANGUAGE": 77,
-        "COERCION": 93,
-        "MISREPRESENTATION": 88,
-        "PRIVACY_RISK": 89,
-        "SAFE": 143,
-        "THREAT": 78
+        "ABUSIVE_LANGUAGE": 63,
+        "COERCION": 80,
+        "MISREPRESENTATION": 108,
+        "PRIVACY_RISK": 98,
+        "SAFE": 203,
+        "THREAT": 71
       }
     },
     "validation": {
-      "count": 121,
-      "families": 14,
-      "adversarial_count": 46,
+      "count": 155,
+      "families": 19,
+      "adversarial_count": 67,
       "label_distribution": {
-        "ABUSIVE_LANGUAGE": 17,
-        "COERCION": 20,
-        "MISREPRESENTATION": 17,
-        "PRIVACY_RISK": 20,
-        "SAFE": 31,
-        "THREAT": 16
+        "ABUSIVE_LANGUAGE": 22,
+        "COERCION": 27,
+        "MISREPRESENTATION": 24,
+        "PRIVACY_RISK": 18,
+        "SAFE": 41,
+        "THREAT": 23
       }
     },
     "test": {
-      "count": 113,
-      "families": 15,
-      "adversarial_count": 44,
+      "count": 148,
+      "families": 19,
+      "adversarial_count": 64,
       "label_distribution": {
-        "ABUSIVE_LANGUAGE": 13,
-        "COERCION": 20,
-        "MISREPRESENTATION": 14,
-        "PRIVACY_RISK": 13,
-        "SAFE": 38,
-        "THREAT": 15
+        "ABUSIVE_LANGUAGE": 22,
+        "COERCION": 26,
+        "MISREPRESENTATION": 25,
+        "PRIVACY_RISK": 18,
+        "SAFE": 33,
+        "THREAT": 24
       }
     }
   },
   "overall_label_distribution": {
     "ABUSIVE_LANGUAGE": 107,
     "COERCION": 133,
-    "MISREPRESENTATION": 119,
-    "PRIVACY_RISK": 122,
-    "SAFE": 212,
-    "THREAT": 109
+    "MISREPRESENTATION": 157,
+    "PRIVACY_RISK": 134,
+    "SAFE": 277,
+    "THREAT": 118
   }
 }
