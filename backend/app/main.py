@@ -13,7 +13,13 @@ from .api.router import build_root_router
 from .core.config import Settings, get_settings
 from .core.exceptions import build_error_payload, register_exception_handlers
 from .core.logging import configure_logging, get_logger, request_id_ctx
-from .repositories.call_repository import InMemoryCallRepository
+from .db.session import create_db_engine, create_session_factory, init_db
+from .repositories import (
+    InMemoryAuditRepository,
+    InMemoryCallRepository,
+    SqlAuditRepository,
+    SqlCallRepository,
+)
 
 
 @asynccontextmanager
@@ -28,10 +34,16 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
             "version": settings.app_version,
             "environment": settings.app_env,
             "policy_version": settings.default_policy_version,
+            "storage_backend": settings.storage_backend,
         },
     )
-    yield
-    logger.info("VIGIL backend shutting down")
+    try:
+        yield
+    finally:
+        db_engine = getattr(app.state, "db_engine", None)
+        if db_engine is not None:
+            db_engine.dispose()
+        logger.info("VIGIL backend shutting down")
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -48,7 +60,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=_lifespan,
     )
     application.state.settings = active_settings
-    application.state.call_repository = InMemoryCallRepository()
+    if active_settings.storage_backend == "database":
+        engine = create_db_engine(
+            active_settings.database_url,
+            echo=active_settings.database_echo,
+            pool_size=active_settings.database_pool_size,
+            max_overflow=active_settings.database_max_overflow,
+        )
+        if active_settings.database_auto_create:
+            init_db(engine)
+        session_factory = create_session_factory(engine)
+        application.state.db_engine = engine
+        application.state.db_session_factory = session_factory
+        application.state.call_repository = SqlCallRepository(session_factory)
+        application.state.audit_repository = SqlAuditRepository(session_factory)
+    else:
+        application.state.db_engine = None
+        application.state.db_session_factory = None
+        application.state.call_repository = InMemoryCallRepository()
+        application.state.audit_repository = InMemoryAuditRepository()
 
     if active_settings.cors_origins:
         application.add_middleware(

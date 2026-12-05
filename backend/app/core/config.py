@@ -44,7 +44,12 @@ class Settings(BaseSettings):
     ml_batch_size: int = 16
 
     # Database & Async Queue
+    storage_backend: Literal["memory", "database"] = "memory"
     database_url: str = "postgresql+psycopg://vigil:vigil_dev_password@localhost:5432/vigil"
+    database_auto_create: bool = False
+    database_echo: bool = False
+    database_pool_size: int = 10
+    database_max_overflow: int = 20
     redis_url: str = "redis://localhost:6379/0"
     celery_broker_url: str = "redis://localhost:6379/0"
     celery_result_backend: str = "redis://localhost:6379/1"

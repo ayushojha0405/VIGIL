@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Query, Request, Response, status
 from ...core.config import Settings, get_settings
 from ...core.exceptions import NotFoundError
 from ...engine.audit_pipeline import AuditPipeline
+from ...repositories.audit_repository import AuditRepository, InMemoryAuditRepository
 from ...repositories.call_repository import CallRepository, InMemoryCallRepository
 from ...schemas.audit_result import AuditResult
 from ...schemas.call import (
@@ -36,13 +37,13 @@ def get_call_repository(request: Request) -> CallRepository:
     return repository
 
 
-def get_audit_store(request: Request) -> dict[tuple[str, str], AuditResult]:
-    """Resolve the in-memory AuditResult store indexed by (call_id, policy_version)."""
-    store = getattr(request.app.state, "audit_results", None)
-    if store is None:
-        store = {}
-        request.app.state.audit_results = store
-    return store
+def get_audit_repository(request: Request) -> AuditRepository:
+    """Resolve the active AuditRepository from app state."""
+    repository = getattr(request.app.state, "audit_repository", None)
+    if repository is None:
+        repository = InMemoryAuditRepository()
+        request.app.state.audit_repository = repository
+    return repository
 
 
 def get_audit_pipeline(request: Request) -> AuditPipeline:
@@ -138,18 +139,19 @@ async def audit_call_endpoint(
     service: IngestionService = Depends(get_ingestion_service),
     repository: CallRepository = Depends(get_call_repository),
     pipeline: AuditPipeline = Depends(get_audit_pipeline),
-    audit_store: dict[tuple[str, str], AuditResult] = Depends(get_audit_store),
+    audit_repository: AuditRepository = Depends(get_audit_repository),
 ) -> AuditResult:
     """Execute validation, invariants, deterministic rules, and ML scoring for a stored call."""
     record = service.get_call(call_id, policy_version=policy_version)
-    cache_key = (record.call_id, record.policy_version)
-    if not force and cache_key in audit_store:
-        return audit_store[cache_key]
+    if not force:
+        existing = audit_repository.get(record.call_id, policy_version=record.policy_version)
+        if existing is not None:
+            return existing
 
     result = pipeline.audit_call(record)
-    audit_store[cache_key] = result
+    saved_result = audit_repository.save(result)
     repository.save(record.model_copy(update={"status": CallStatus.COMPLETED}))
-    return result
+    return saved_result
 
 
 @router.get(
@@ -161,11 +163,11 @@ async def get_call_audit(
     call_id: str,
     policy_version: str | None = Query(default=None, description="Optional policy version filter"),
     service: IngestionService = Depends(get_ingestion_service),
-    audit_store: dict[tuple[str, str], AuditResult] = Depends(get_audit_store),
+    audit_repository: AuditRepository = Depends(get_audit_repository),
 ) -> AuditResult:
     """Fetch a previously computed AuditResult for the requested call and policy version."""
     record = service.get_call(call_id, policy_version=policy_version)
-    result = audit_store.get((record.call_id, record.policy_version))
+    result = audit_repository.get(record.call_id, policy_version=record.policy_version)
     if result is None:
         raise NotFoundError(
             f"Audit result for call '{call_id}' under policy '{record.policy_version}' not found.",
