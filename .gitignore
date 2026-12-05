@@ -1,0 +1,70 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python & Virtual Environments
+venv/
+.venv/
+env/
+.virtualenv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ML Model Checkpoints & Raw/Large Datasets
+ml/models/*
+!ml/models/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+*.h5
+*.pkl
+*.joblib
+ml/datasets/raw/*
+!ml/datasets/raw/.gitkeep
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Databases & Runtime State
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+redis_data/
+celerybeat-schedule*
+dump.rdb
+
+# Logs & OS/Editor Files
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
