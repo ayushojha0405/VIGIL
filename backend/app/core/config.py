@@ -51,8 +51,14 @@ class Settings(BaseSettings):
     database_pool_size: int = 10
     database_max_overflow: int = 20
     redis_url: str = "redis://localhost:6379/0"
+    job_store_backend: Literal["memory", "redis"] = "memory"
     celery_broker_url: str = "redis://localhost:6379/0"
     celery_result_backend: str = "redis://localhost:6379/1"
+    celery_task_always_eager: bool = False
+    celery_task_eager_propagates: bool = False
+    celery_max_retries: int = 3
+    celery_retry_backoff_seconds: int = 2
+    async_job_ttl_seconds: int = 86400
 
     # CORS
     cors_origins: Annotated[list[str], NoDecode] = [

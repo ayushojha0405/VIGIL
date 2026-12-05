@@ -20,6 +20,8 @@ from .repositories import (
     SqlAuditRepository,
     SqlCallRepository,
 )
+from .workers.job_store import InMemoryJobStore, RedisJobStore
+from .workers.redis_client import create_redis_client
 
 
 @asynccontextmanager
@@ -43,6 +45,12 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
         db_engine = getattr(app.state, "db_engine", None)
         if db_engine is not None:
             db_engine.dispose()
+        redis_client = getattr(app.state, "redis_client", None)
+        if redis_client is not None:
+            try:
+                redis_client.close()
+            except Exception:
+                pass
         logger.info("VIGIL backend shutting down")
 
 
@@ -79,6 +87,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         application.state.db_session_factory = None
         application.state.call_repository = InMemoryCallRepository()
         application.state.audit_repository = InMemoryAuditRepository()
+
+    if active_settings.job_store_backend == "redis":
+        redis_client = create_redis_client(active_settings.redis_url)
+        application.state.redis_client = redis_client
+        application.state.job_store = RedisJobStore(
+            redis_client,
+            ttl_seconds=active_settings.async_job_ttl_seconds,
+        )
+    else:
+        application.state.redis_client = None
+        application.state.job_store = InMemoryJobStore()
 
     if active_settings.cors_origins:
         application.add_middleware(

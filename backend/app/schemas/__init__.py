@@ -20,6 +20,12 @@ from .call import (
     CallStatus,
 )
 from .events import CallEvent, EventType, EventValidationIssue
+from .review import (
+    HumanReviewDecisionRequest,
+    ReviewDetailResponse,
+    ReviewQueueItem,
+    ReviewQueueResponse,
+)
 from .transcript import NormalizedUtterance, SpeakerInfo, SpeakerRole, Transcript, Utterance
 
 __all__ = [
@@ -35,8 +41,12 @@ __all__ = [
     "DetectionMethod",
     "EventType",
     "EventValidationIssue",
+    "HumanReviewDecisionRequest",
     "HumanReviewRecord",
     "NormalizedUtterance",
+    "ReviewDetailResponse",
+    "ReviewQueueItem",
+    "ReviewQueueResponse",
     "SemanticLabel",
     "SemanticPrediction",
     "Severity",

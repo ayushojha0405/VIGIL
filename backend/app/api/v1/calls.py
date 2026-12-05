@@ -19,6 +19,8 @@ from ...schemas.call import (
     CallStatus,
 )
 from ...services.ingestion_service import IngestionService
+from ...services.job_service import AuditJobService, AuditJobSubmissionResponse
+from .jobs import get_job_service
 
 router = APIRouter(prefix="/calls", tags=["calls"])
 
@@ -174,3 +176,33 @@ async def get_call_audit(
             details={"call_id": call_id, "policy_version": record.policy_version},
         )
     return result
+
+
+@router.post(
+    "/{call_id}/audit/async",
+    response_model=AuditJobSubmissionResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Submit a background compliance audit job for an ingested call",
+)
+async def audit_call_async_endpoint(
+    call_id: str,
+    policy_version: str | None = Query(default=None, description="Optional policy version filter"),
+    force: bool = Query(default=False, description="Force fresh job even if call was already audited"),
+    job_service: AuditJobService = Depends(get_job_service),
+) -> AuditJobSubmissionResponse:
+    """Queue an asynchronous Celery audit job with idempotency and status tracking."""
+    job_record, duplicate = job_service.submit_audit_job(
+        call_id,
+        policy_version=policy_version,
+        force=force,
+    )
+    msg = (
+        "Existing audit or active background job returned idempotently."
+        if duplicate
+        else "Audit job queued for asynchronous processing."
+    )
+    return AuditJobSubmissionResponse(
+        **job_record.model_dump(),
+        duplicate_job=duplicate,
+        message=msg,
+    )
