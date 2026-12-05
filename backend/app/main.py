@@ -13,6 +13,7 @@ from .api.router import build_root_router
 from .core.config import Settings, get_settings
 from .core.exceptions import build_error_payload, register_exception_handlers
 from .core.logging import configure_logging, get_logger, request_id_ctx
+from .repositories.call_repository import InMemoryCallRepository
 
 
 @asynccontextmanager
@@ -47,6 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=_lifespan,
     )
     application.state.settings = active_settings
+    application.state.call_repository = InMemoryCallRepository()
 
     if active_settings.cors_origins:
         application.add_middleware(
