@@ -137,7 +137,11 @@ def _parse_raw_call_mapping(
             if isinstance(ev, CallEvent):
                 events.append(ev.model_copy(deep=True))
             elif isinstance(ev, Mapping):
-                events.append(CallEvent.model_validate(ev))
+                try:
+                    events.append(CallEvent.model_validate(ev))
+                except Exception:
+                    # Preserve invalid raw event dicts in raw_payload for InvariantEngine (INV-002).
+                    continue
 
     return (
         call_id,

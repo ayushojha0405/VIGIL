@@ -37,7 +37,7 @@ Every phase ends with:
 - [x] Phase 05: Transcript Data Models (`feat: implement transcript and event schemas`)
 - [x] Phase 06: Transcript Ingestion API (`feat: implement transcript ingestion API`)
 - [x] Phase 07: Transcript Normalization & Preprocessing (`feat: implement transcript normalization pipeline`)
-- [ ] Phase 08: Event Validation & Invariant Engine (`feat: implement structured event invariant verification`)
+- [x] Phase 08: Event Validation & Invariant Engine (`feat: implement structured event invariant verification`)
 - [ ] Phase 09: Deterministic Compliance Rule Engine (`feat: implement deterministic compliance rule engine`)
 - [ ] Phase 10: Dataset Collection & Preparation (`feat: prepare domain-specific compliance dataset`)
 - [ ] Phase 11: Baseline ML Model (`feat: implement baseline semantic violation classifier`)
