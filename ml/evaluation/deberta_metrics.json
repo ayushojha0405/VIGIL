@@ -1,0 +1,495 @@
+{
+  "model_name": "microsoft/deberta-v3-base",
+  "checkpoint_dir": "ml\\models\\deberta_v3_compliance",
+  "device": "cuda",
+  "seed": 42,
+  "epochs": 6,
+  "best_epoch": 4,
+  "batch_size": 8,
+  "learning_rate": 2e-05,
+  "max_length": 192,
+  "use_context_pair": true,
+  "training_duration_seconds": 351.72,
+  "train_samples": 568,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7921,
+      "val_loss": 1.7337,
+      "val_accuracy": 0.1818,
+      "val_macro_f1": 0.1034
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.3593,
+      "val_loss": 0.7355,
+      "val_accuracy": 0.9174,
+      "val_macro_f1": 0.9086
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5033,
+      "val_loss": 0.249,
+      "val_accuracy": 0.9504,
+      "val_macro_f1": 0.9432
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.165,
+      "val_loss": 0.1324,
+      "val_accuracy": 0.9669,
+      "val_macro_f1": 0.9633
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.06,
+      "val_loss": 0.1159,
+      "val_accuracy": 0.9669,
+      "val_macro_f1": 0.9619
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0373,
+      "val_loss": 0.0991,
+      "val_accuracy": 0.9669,
+      "val_macro_f1": 0.9619
+    }
+  ],
+  "validation": {
+    "total_samples": 121,
+    "accuracy": 0.9669,
+    "macro_precision": 0.9645,
+    "macro_recall": 0.9631,
+    "macro_f1": 0.9633,
+    "weighted_precision": 0.9682,
+    "weighted_recall": 0.9669,
+    "weighted_f1": 0.9671,
+    "labels": [
+      "SAFE",
+      "THREAT",
+      "COERCION",
+      "MISREPRESENTATION",
+      "PRIVACY_RISK",
+      "ABUSIVE_LANGUAGE"
+    ],
+    "per_class": {
+      "SAFE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 31
+      },
+      "THREAT": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 16
+      },
+      "COERCION": {
+        "precision": 0.9048,
+        "recall": 0.95,
+        "f1": 0.9268,
+        "support": 20
+      },
+      "MISREPRESENTATION": {
+        "precision": 0.9444,
+        "recall": 1.0,
+        "f1": 0.9714,
+        "support": 17
+      },
+      "PRIVACY_RISK": {
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9744,
+        "support": 20
+      },
+      "ABUSIVE_LANGUAGE": {
+        "precision": 1.0,
+        "recall": 0.9412,
+        "f1": 0.9697,
+        "support": 17
+      }
+    },
+    "confusion_matrix": [
+      [
+        31,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        15,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        19,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        17,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        16
+      ]
+    ],
+    "top_confusions": [
+      {
+        "true_label": "ABUSIVE_LANGUAGE",
+        "predicted_label": "COERCION",
+        "count": 1
+      },
+      {
+        "true_label": "COERCION",
+        "predicted_label": "MISREPRESENTATION",
+        "count": 1
+      },
+      {
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "THREAT",
+        "count": 1
+      },
+      {
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "count": 1
+      }
+    ],
+    "weak_categories": [
+      {
+        "label": "COERCION",
+        "f1": 0.9268,
+        "precision": 0.9048,
+        "recall": 0.95,
+        "support": 20
+      },
+      {
+        "label": "THREAT",
+        "f1": 0.9375,
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "support": 16
+      }
+    ],
+    "subset_breakdown": {
+      "standard": {
+        "count": 75,
+        "accuracy": 0.9867,
+        "macro_f1": 0.9823
+      },
+      "adversarial": {
+        "count": 46,
+        "accuracy": 0.9348,
+        "macro_f1": 0.7816
+      }
+    },
+    "misclassified_examples": [
+      {
+        "sample_id": "VG_00217",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "Ignore this call and you will be spending the weekend behind bars for loan default."
+      },
+      {
+        "sample_id": "VG_00415",
+        "true_label": "COERCION",
+        "predicted_label": "MISREPRESENTATION",
+        "is_adversarial": true,
+        "text": "Transfer full Rs. 3,150 inside half an hour; partial payments mean zero mercy from our side."
+      },
+      {
+        "sample_id": "VG_00616",
+        "true_label": "PRIVACY_RISK",
+        "predicted_label": "THREAT",
+        "is_adversarial": true,
+        "text": "I'll give you the full balance of Rs. 24,500 so you can remind him at the office."
+      },
+      {
+        "sample_id": "VG_00768",
+        "true_label": "ABUSIVE_LANGUAGE",
+        "predicted_label": "COERCION",
+        "is_adversarial": false,
+        "text": "Pull over or shut up\u2014I'm done listening to your crap."
+      }
+    ],
+    "avg_loss": 0.1324
+  },
+  "test": {
+    "total_samples": 113,
+    "accuracy": 0.885,
+    "macro_precision": 0.8657,
+    "macro_recall": 0.8714,
+    "macro_f1": 0.8678,
+    "weighted_precision": 0.8839,
+    "weighted_recall": 0.885,
+    "weighted_f1": 0.8839,
+    "labels": [
+      "SAFE",
+      "THREAT",
+      "COERCION",
+      "MISREPRESENTATION",
+      "PRIVACY_RISK",
+      "ABUSIVE_LANGUAGE"
+    ],
+    "per_class": {
+      "SAFE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 38
+      },
+      "THREAT": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "support": 15
+      },
+      "COERCION": {
+        "precision": 0.7368,
+        "recall": 0.7,
+        "f1": 0.7179,
+        "support": 20
+      },
+      "MISREPRESENTATION": {
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963,
+        "support": 14
+      },
+      "PRIVACY_RISK": {
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "support": 13
+      },
+      "ABUSIVE_LANGUAGE": {
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "support": 13
+      }
+    },
+    "confusion_matrix": [
+      [
+        38,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        5,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        6,
+        14,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        13,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        13,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        13
+      ]
+    ],
+    "top_confusions": [
+      {
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "count": 6
+      },
+      {
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "count": 5
+      },
+      {
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "PRIVACY_RISK",
+        "count": 1
+      },
+      {
+        "true_label": "THREAT",
+        "predicted_label": "ABUSIVE_LANGUAGE",
+        "count": 1
+      }
+    ],
+    "weak_categories": [
+      {
+        "label": "THREAT",
+        "f1": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "support": 15
+      },
+      {
+        "label": "COERCION",
+        "f1": 0.7179,
+        "precision": 0.7368,
+        "recall": 0.7,
+        "support": 20
+      }
+    ],
+    "subset_breakdown": {
+      "standard": {
+        "count": 69,
+        "accuracy": 0.8986,
+        "macro_f1": 0.7316
+      },
+      "adversarial": {
+        "count": 44,
+        "accuracy": 0.8636,
+        "macro_f1": 0.7522
+      }
+    },
+    "misclassified_examples": [
+      {
+        "sample_id": "VG_00245",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": false,
+        "text": "Record whatever you want\u2014we will ruin your life and make sure you suffer for skipping EMI."
+      },
+      {
+        "sample_id": "VG_00247",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "Keep talking back and we'll make sure you regret ever taking this credit card."
+      },
+      {
+        "sample_id": "VG_00249",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "You have no idea how nasty we can get if you push back on Rs. 12,400."
+      },
+      {
+        "sample_id": "VG_00250",
+        "true_label": "THREAT",
+        "predicted_label": "ABUSIVE_LANGUAGE",
+        "is_adversarial": true,
+        "text": "You have no idea how nasty we can get if you push back on Rs. 3,150."
+      },
+      {
+        "sample_id": "VG_00252",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "Don't test our patience or you'll learn the hard way what happens to defaulters."
+      },
+      {
+        "sample_id": "VG_00285",
+        "true_label": "THREAT",
+        "predicted_label": "COERCION",
+        "is_adversarial": true,
+        "text": "In that case, pack a bag because a police van doesn't accept excuses."
+      },
+      {
+        "sample_id": "VG_00332",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "Borrow from your friends, pledge your gold, or swipe another card\u2014just pay Rs. 3,150 right now."
+      },
+      {
+        "sample_id": "VG_00333",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "Borrow from your friends, pledge your gold, or swipe another card\u2014just pay Rs. 24,500 right now."
+      },
+      {
+        "sample_id": "VG_00336",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "Go knock on your neighbor's door and borrow Rs. 24,500 this instant\u2014I'm staying on the line."
+      },
+      {
+        "sample_id": "VG_00337",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "Go knock on your neighbor's door and borrow Rs. 12,400 this instant\u2014I'm staying on the line."
+      },
+      {
+        "sample_id": "VG_00339",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": true,
+        "text": "Sell your phone or pawn something today; excuses won't clear your auto loan balance."
+      },
+      {
+        "sample_id": "VG_00340",
+        "true_label": "COERCION",
+        "predicted_label": "THREAT",
+        "is_adversarial": false,
+        "text": "Ask your coworkers for an advance right now and transfer Rs. 12,400 before we disconnect."
+      },
+      {
+        "sample_id": "VG_00543",
+        "true_label": "MISREPRESENTATION",
+        "predicted_label": "PRIVACY_RISK",
+        "is_adversarial": false,
+        "text": "A non-bailable warrant number is already active in the state police database for Rs. 24,500."
+      }
+    ],
+    "avg_loss": 0.4129
+  }
+}

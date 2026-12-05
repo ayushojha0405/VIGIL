@@ -1,5 +1,4 @@
 # VIGIL Core Backend, Testing, and Stage 3 ML Dependencies
-# Transformer dependencies (torch, transformers) will be added in Phase 12.
 fastapi
 uvicorn[standard]
 pydantic
@@ -13,3 +12,8 @@ httpx
 python-dotenv
 scikit-learn
 joblib
+torch==2.14.1
+transformers
+sentencepiece
+protobuf
+accelerate
