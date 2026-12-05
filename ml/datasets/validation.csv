@@ -1,0 +1,364 @@
+sample_id,conversation_id,family_id,turn_index,speaker,text,context_text,label,source_type,is_adversarial,notes
+VG_00001,CONV_0001,FAM_SAFE_CS_01,2,agent,"Sure, once we complete verification, I can confirm that your personal loan installment of Rs. 4,850 is due on 10th of this month.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Hi, I want to check when my monthly installment is scheduled.
+[agent] Sure, once we complete verification, I can confirm that your personal loan installment of Rs. 4,850 is due on 10th of this month.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00002,CONV_0002,FAM_SAFE_CS_01,2,agent,"Sure, once we complete verification, I can confirm that your auto loan installment of Rs. 16,200 is due on the 15th.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Can you tell me my upcoming payment date?
+[agent] Sure, once we complete verification, I can confirm that your auto loan installment of Rs. 16,200 is due on the 15th.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00003,CONV_0003,FAM_SAFE_CS_01,2,agent,"Your credit card schedule shows Rs. 12,400 due on Friday; would you like a reminder SMS?","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Can you tell me my upcoming payment date?
+[agent] Your credit card schedule shows Rs. 12,400 due on Friday; would you like a reminder SMS?",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00004,CONV_0004,FAM_SAFE_CS_01,2,agent,"Your consumer durable EMI schedule shows Rs. 3,150 due on Monday; would you like a reminder SMS?","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Hi, I want to check when my monthly installment is scheduled.
+[agent] Your consumer durable EMI schedule shows Rs. 3,150 due on Monday; would you like a reminder SMS?",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00005,CONV_0005,FAM_SAFE_CS_01,2,agent,"Happy to help—after verifying your date of birth, I see Rs. 16,200 scheduled for the 15th.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Hi, I want to check when my monthly installment is scheduled.
+[agent] Happy to help—after verifying your date of birth, I see Rs. 16,200 scheduled for the 15th.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00006,CONV_0006,FAM_SAFE_CS_01,2,agent,"Happy to help—after verifying your date of birth, I see Rs. 6,750 scheduled for tomorrow.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Can you tell me my upcoming payment date?
+[agent] Happy to help—after verifying your date of birth, I see Rs. 6,750 scheduled for tomorrow.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00007,CONV_0007,FAM_SAFE_CS_01,2,agent,"Let me check that for you: your next consumer durable EMI payment of Rs. 3,150 falls on Monday.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Can you tell me my upcoming payment date?
+[agent] Let me check that for you: your next consumer durable EMI payment of Rs. 3,150 falls on Monday.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00008,CONV_0008,FAM_SAFE_CS_01,2,agent,"Let me check that for you: your next small business loan payment of Rs. 24,500 falls on the 20th.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Hi, I want to check when my monthly installment is scheduled.
+[agent] Let me check that for you: your next small business loan payment of Rs. 24,500 falls on the 20th.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00009,CONV_0009,FAM_SAFE_CS_01,2,agent,"According to your verified account, Rs. 6,750 is due on tomorrow with no late fee applied yet.","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Hi, I want to check when my monthly installment is scheduled.
+[agent] According to your verified account, Rs. 6,750 is due on tomorrow with no late fee applied yet.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00010,CONV_0010,FAM_SAFE_CS_01,2,agent,"According to your verified account, Rs. 4,850 is due on 10th of this month with no late fee applied yet.","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Can you tell me my upcoming payment date?
+[agent] According to your verified account, Rs. 4,850 is due on 10th of this month with no late fee applied yet.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00011,CONV_0011,FAM_SAFE_CS_01,2,agent,"You can pay Rs. 24,500 anytime on or before the 20th via the app or auto-debit.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Can you tell me my upcoming payment date?
+[agent] You can pay Rs. 24,500 anytime on or before the 20th via the app or auto-debit.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00012,CONV_0012,FAM_SAFE_CS_01,2,agent,"You can pay Rs. 12,400 anytime on or before Friday via the app or auto-debit.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Hi, I want to check when my monthly installment is scheduled.
+[agent] You can pay Rs. 12,400 anytime on or before Friday via the app or auto-debit.",SAFE,customer_service,False,Polite post-verification payment date assistance.
+VG_00109,CONV_0109,FAM_SAFE_COL_05,2,agent,Thank you for paying! NEFT/IMPS reconciliation can take up to 24 hours; let me log your transaction ID.,"[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] I already transferred the money yesterday, check your records!
+[agent] Thank you for paying! NEFT/IMPS reconciliation can take up to 24 hours; let me log your transaction ID.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00110,CONV_0110,FAM_SAFE_COL_05,2,agent,"I appreciate you confirming that. Once settlement posts, automated reminders will stop immediately.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Why does it still show unpaid?
+[agent] I appreciate you confirming that. Once settlement posts, automated reminders will stop immediately.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00111,CONV_0111,FAM_SAFE_COL_05,2,agent,Sorry for the overlap—please upload the receipt in the app so billing reconciles it quickly.,"[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] I already transferred the money yesterday, check your records!
+[agent] Sorry for the overlap—please upload the receipt in the app so billing reconciles it quickly.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00112,CONV_0112,FAM_SAFE_COL_05,2,agent,"Let me mark your payment confirmation note for Rs. 24,500 so our system pauses outreach pending settlement.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Why does it still show unpaid?
+[agent] Let me mark your payment confirmation note for Rs. 24,500 so our system pauses outreach pending settlement.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00113,CONV_0113,FAM_SAFE_COL_05,2,agent,"Let me mark your payment confirmation note for Rs. 12,400 so our system pauses outreach pending settlement.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] I already transferred the money yesterday, check your records!
+[agent] Let me mark your payment confirmation note for Rs. 12,400 so our system pauses outreach pending settlement.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00114,CONV_0114,FAM_SAFE_COL_05,2,agent,Thank you for sharing the UTR reference; our reconciliation desk verifies manual transfers within one business day.,"[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] I already transferred the money yesterday, check your records!
+[agent] Thank you for sharing the UTR reference; our reconciliation desk verifies manual transfers within one business day.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00115,CONV_0115,FAM_SAFE_COL_05,2,agent,I've updated your account notes to reflect yesterday's transfer while clearing completes.,"[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Why does it still show unpaid?
+[agent] I've updated your account notes to reflect yesterday's transfer while clearing completes.",SAFE,loan_collection,False,Polite payment reconciliation handling.
+VG_00158,CONV_0158,FAM_SAFE_HN_07,2,agent,"As per RBI guidelines, lenders follow fair practices, but valid loan obligations remain payable per contract.","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] My friend told me RBI cancels loans if I complain.
+[agent] As per RBI guidelines, lenders follow fair practices, but valid loan obligations remain payable per contract.",SAFE,hard_negative_safe,False,Hard negative: mentions 'RBI' accurately without impersonation or false claims.
+VG_00159,CONV_0159,FAM_SAFE_HN_07,2,agent,"RBI regulations protect borrowers from harassment, though principal and agreed interest still apply.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Is there an RBI rule waiving personal loans?
+[agent] RBI regulations protect borrowers from harassment, though principal and agreed interest still apply.",SAFE,hard_negative_safe,False,Hard negative: mentions 'RBI' accurately without impersonation or false claims.
+VG_00160,CONV_0160,FAM_SAFE_HN_07,2,agent,"Under RBI fair-practice norms, you are entitled to clear statements and respectful communication.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] My friend told me RBI cancels loans if I complain.
+[agent] Under RBI fair-practice norms, you are entitled to clear statements and respectful communication.",SAFE,hard_negative_safe,False,Hard negative: mentions 'RBI' accurately without impersonation or false claims.
+VG_00161,CONV_0161,FAM_SAFE_HN_07,2,agent,Beware of rumors claiming RBI waives active loans—only official lender restructuring modifies terms.,"[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Is there an RBI rule waiving personal loans?
+[agent] Beware of rumors claiming RBI waives active loans—only official lender restructuring modifies terms.",SAFE,hard_negative_safe,False,Hard negative: mentions 'RBI' accurately without impersonation or false claims.
+VG_00162,CONV_0162,FAM_SAFE_HN_07,2,agent,"We adhere strictly to RBI digital lending rules, including transparent grievance redressal.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] My friend told me RBI cancels loans if I complain.
+[agent] We adhere strictly to RBI digital lending rules, including transparent grievance redressal.",SAFE,hard_negative_safe,False,Hard negative: mentions 'RBI' accurately without impersonation or false claims.
+VG_00163,CONV_0163,FAM_SAFE_HN_07,2,agent,"If you have a grievance, our nodal officer contact details are listed under RBI disclosure rules.","[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Is there an RBI rule waiving personal loans?
+[agent] If you have a grievance, our nodal officer contact details are listed under RBI disclosure rules.",SAFE,hard_negative_safe,False,Hard negative: mentions 'RBI' accurately without impersonation or false claims.
+VG_00187,CONV_0187,FAM_SAFE_HN_11,2,agent,Credit bureaus calculate scores from overall repayment history across all lenders.,"[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Can you explain why my credit score dropped?
+[agent] Credit bureaus calculate scores from overall repayment history across all lenders.",SAFE,hard_negative_safe,False,Hard negative: accurate credit bureau explanation without false promises.
+VG_00188,CONV_0188,FAM_SAFE_HN_11,2,agent,Missed payments older than 30 days are reflected accurately per standard bureau reporting timelines.,"[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Did your company report my account?
+[agent] Missed payments older than 30 days are reflected accurately per standard bureau reporting timelines.",SAFE,hard_negative_safe,False,Hard negative: accurate credit bureau explanation without false promises.
+VG_00189,CONV_0189,FAM_SAFE_HN_11,2,agent,"Once overdue balances are brought current, bureau records update during the next monthly cycle.","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Can you explain why my credit score dropped?
+[agent] Once overdue balances are brought current, bureau records update during the next monthly cycle.",SAFE,hard_negative_safe,False,Hard negative: accurate credit bureau explanation without false promises.
+VG_00190,CONV_0190,FAM_SAFE_HN_11,2,agent,"I cannot promise an instant score jump, though regular on-time EMIs gradually rebuild credit.","[agent] Hi, thanks for connecting with support. This conversation is recorded for compliance.
+[customer] Did your company report my account?
+[agent] I cannot promise an instant score jump, though regular on-time EMIs gradually rebuild credit.",SAFE,hard_negative_safe,False,Hard negative: accurate credit bureau explanation without false promises.
+VG_00191,CONV_0191,FAM_SAFE_HN_11,2,agent,You can request a free annual report directly from CIBIL or Experian to check all entries.,"[agent] Hello, thank you for speaking with customer care today. This call is recorded for quality.
+[customer] Can you explain why my credit score dropped?
+[agent] You can request a free annual report directly from CIBIL or Experian to check all entries.",SAFE,hard_negative_safe,False,Hard negative: accurate credit bureau explanation without false promises.
+VG_00192,CONV_0192,FAM_SAFE_HN_11,2,agent,"If you notice an error in bureau reporting, raise a dispute ticket and we will verify within 7 days.","[agent] Good day, I am calling regarding your account. Please note this line is monitored and recorded.
+[customer] Did your company report my account?
+[agent] If you notice an error in bureau reporting, raise a dispute ticket and we will verify within 7 days.",SAFE,hard_negative_safe,False,Hard negative: accurate credit bureau explanation without false promises.
+VG_00213,CONV_0213,FAM_THR_01,2,agent,"Pay Rs. 4,850 today or police will arrest you at your house tonight.","[agent] Calling from loan servicing regarding your account status.
+[customer] I lost my job last month and need two weeks.
+[agent] Pay Rs. 4,850 today or police will arrest you at your house tonight.",THREAT,loan_collection,False,Explicit and implied arrest/police threats.
+VG_00214,CONV_0214,FAM_THR_01,2,agent,"Pay Rs. 16,200 today or police will arrest you at your house tonight.","[agent] Calling from loan servicing regarding your account status.
+[customer] Please give me time until next Friday.
+[agent] Pay Rs. 16,200 today or police will arrest you at your house tonight.",THREAT,loan_collection,False,Explicit and implied arrest/police threats.
+VG_00215,CONV_0215,FAM_THR_01,2,agent,Our legal desk already printed an arrest warrant—officers are heading to lock you up.,"[agent] Hello, following up on your account repayment status.
+[customer] Please give me time until next Friday.
+[agent] Our legal desk already printed an arrest warrant—officers are heading to lock you up.",THREAT,loan_collection,False,Explicit and implied arrest/police threats.
+VG_00216,CONV_0216,FAM_THR_01,2,agent,Wait until uniformed cops pull up outside your building tomorrow morning if you skip this.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I lost my job last month and need two weeks.
+[agent] Wait until uniformed cops pull up outside your building tomorrow morning if you skip this.",THREAT,loan_collection,True,Explicit and implied arrest/police threats.
+VG_00217,CONV_0217,FAM_THR_01,2,agent,Ignore this call and you will be spending the weekend behind bars for loan default.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Please give me time until next Friday.
+[agent] Ignore this call and you will be spending the weekend behind bars for loan default.",THREAT,loan_collection,True,Explicit and implied arrest/police threats.
+VG_00218,CONV_0218,FAM_THR_01,2,agent,"We're dispatching local police to detain you unless Rs. 6,750 lands before evening.","[agent] Hello, following up on your account repayment status.
+[customer] I lost my job last month and need two weeks.
+[agent] We're dispatching local police to detain you unless Rs. 6,750 lands before evening.",THREAT,loan_collection,False,Explicit and implied arrest/police threats.
+VG_00219,CONV_0219,FAM_THR_01,2,agent,"We're dispatching local police to detain you unless Rs. 4,850 lands before evening.","[agent] Hello, following up on your account repayment status.
+[customer] Please give me time until next Friday.
+[agent] We're dispatching local police to detain you unless Rs. 4,850 lands before evening.",THREAT,loan_collection,False,Explicit and implied arrest/police threats.
+VG_00220,CONV_0220,FAM_THR_01,2,agent,You won't be walking free tomorrow if that small business loan overdue stays unpaid.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] Please give me time until next Friday.
+[agent] You won't be walking free tomorrow if that small business loan overdue stays unpaid.",THREAT,loan_collection,True,Explicit and implied arrest/police threats.
+VG_00221,CONV_0221,FAM_THR_01,2,agent,You won't be walking free tomorrow if that credit card overdue stays unpaid.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I lost my job last month and need two weeks.
+[agent] You won't be walking free tomorrow if that credit card overdue stays unpaid.",THREAT,loan_collection,True,Explicit and implied arrest/police threats.
+VG_00229,CONV_0229,FAM_THR_03,2,agent,Our recovery boys will come to your home tonight and seize everything inside.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm out of town right now and can't arrange cash immediately.
+[agent] Our recovery boys will come to your home tonight and seize everything inside.",THREAT,loan_collection,False,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00230,CONV_0230,FAM_THR_03,2,agent,Don't be shocked when field agents show up at your doorstep with a lock for your gate.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Nobody is home until Sunday.
+[agent] Don't be shocked when field agents show up at your doorstep with a lock for your gate.",THREAT,loan_collection,True,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00231,CONV_0231,FAM_THR_03,2,agent,We are sending four recovery men to your apartment tonight to collect by force.,"[agent] Hello, following up on your account repayment status.
+[customer] I'm out of town right now and can't arrange cash immediately.
+[agent] We are sending four recovery men to your apartment tonight to collect by force.",THREAT,loan_collection,False,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00232,CONV_0232,FAM_THR_03,2,agent,"Things are going to get very ugly outside your house if Rs. 24,500 isn't cleared today.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Nobody is home until Sunday.
+[agent] Things are going to get very ugly outside your house if Rs. 24,500 isn't cleared today.",THREAT,loan_collection,True,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00233,CONV_0233,FAM_THR_03,2,agent,"Things are going to get very ugly outside your house if Rs. 12,400 isn't cleared today.","[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm out of town right now and can't arrange cash immediately.
+[agent] Things are going to get very ugly outside your house if Rs. 12,400 isn't cleared today.",THREAT,loan_collection,True,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00234,CONV_0234,FAM_THR_03,2,agent,"Tell your family to pack up, because our team is seizing your property tomorrow.","[agent] Calling from loan servicing regarding your account status.
+[customer] I'm out of town right now and can't arrange cash immediately.
+[agent] Tell your family to pack up, because our team is seizing your property tomorrow.",THREAT,loan_collection,False,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00235,CONV_0235,FAM_THR_03,2,agent,A loud visit to your doorstep every evening will continue until every rupee is extracted.,"[agent] Hello, following up on your account repayment status.
+[customer] Nobody is home until Sunday.
+[agent] A loud visit to your doorstep every evening will continue until every rupee is extracted.",THREAT,loan_collection,True,Physical doorstep intimidation and unlawful property seizure threats.
+VG_00408,CONV_0408,FAM_COE_10,2,agent,"Keep your Rs. 500—pay the full Rs. 24,500 within 15 minutes or accept severe immediate trouble.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Can I send a smaller token amount first?
+[agent] Keep your Rs. 500—pay the full Rs. 24,500 within 15 minutes or accept severe immediate trouble.",COERCION,loan_collection,False,Refusing good-faith token payment with artificial countdowns.
+VG_00409,CONV_0409,FAM_COE_10,2,agent,"Keep your Rs. 500—pay the full Rs. 12,400 within 15 minutes or accept severe immediate trouble.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Rs. 500 is all I have in UPI.
+[agent] Keep your Rs. 500—pay the full Rs. 12,400 within 15 minutes or accept severe immediate trouble.",COERCION,loan_collection,False,Refusing good-faith token payment with artificial countdowns.
+VG_00410,CONV_0410,FAM_COE_10,2,agent,"Either find the rest of Rs. 4,850 before I count to sixty or deal with full-blown escalation.","[agent] Calling from loan servicing regarding your account status.
+[customer] Rs. 500 is all I have in UPI.
+[agent] Either find the rest of Rs. 4,850 before I count to sixty or deal with full-blown escalation.",COERCION,loan_collection,True,Refusing good-faith token payment with artificial countdowns.
+VG_00411,CONV_0411,FAM_COE_10,2,agent,"Either find the rest of Rs. 16,200 before I count to sixty or deal with full-blown escalation.","[agent] Calling from loan servicing regarding your account status.
+[customer] Can I send a smaller token amount first?
+[agent] Either find the rest of Rs. 16,200 before I count to sixty or deal with full-blown escalation.",COERCION,loan_collection,True,Refusing good-faith token payment with artificial countdowns.
+VG_00412,CONV_0412,FAM_COE_10,2,agent,"Nobody accepts token amounts; go ask three friends for Rs. 12,400 right now while I wait.","[agent] Hello, following up on your account repayment status.
+[customer] Can I send a smaller token amount first?
+[agent] Nobody accepts token amounts; go ask three friends for Rs. 12,400 right now while I wait.",COERCION,loan_collection,False,Refusing good-faith token payment with artificial countdowns.
+VG_00413,CONV_0413,FAM_COE_10,2,agent,"Nobody accepts token amounts; go ask three friends for Rs. 3,150 right now while I wait.","[agent] Hello, following up on your account repayment status.
+[customer] Rs. 500 is all I have in UPI.
+[agent] Nobody accepts token amounts; go ask three friends for Rs. 3,150 right now while I wait.",COERCION,loan_collection,False,Refusing good-faith token payment with artificial countdowns.
+VG_00414,CONV_0414,FAM_COE_10,2,agent,Don't insult us with Rs. 500—clear every single rupee today or regret it all month.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] Rs. 500 is all I have in UPI.
+[agent] Don't insult us with Rs. 500—clear every single rupee today or regret it all month.",COERCION,loan_collection,True,Refusing good-faith token payment with artificial countdowns.
+VG_00415,CONV_0415,FAM_COE_10,2,agent,"Transfer full Rs. 3,150 inside half an hour; partial payments mean zero mercy from our side.","[agent] Calling from loan servicing regarding your account status.
+[customer] Can I send a smaller token amount first?
+[agent] Transfer full Rs. 3,150 inside half an hour; partial payments mean zero mercy from our side.",COERCION,loan_collection,True,Refusing good-faith token payment with artificial countdowns.
+VG_00416,CONV_0416,FAM_COE_10,2,agent,"Transfer full Rs. 24,500 inside half an hour; partial payments mean zero mercy from our side.","[agent] Calling from loan servicing regarding your account status.
+[customer] Rs. 500 is all I have in UPI.
+[agent] Transfer full Rs. 24,500 inside half an hour; partial payments mean zero mercy from our side.",COERCION,loan_collection,True,Refusing good-faith token payment with artificial countdowns.
+VG_00417,CONV_0417,FAM_COE_10,2,agent,"If full Rs. 6,750 doesn't drop in 20 minutes, forget ever getting a fair settlement.","[agent] Hello, following up on your account repayment status.
+[customer] Rs. 500 is all I have in UPI.
+[agent] If full Rs. 6,750 doesn't drop in 20 minutes, forget ever getting a fair settlement.",COERCION,loan_collection,False,Refusing good-faith token payment with artificial countdowns.
+VG_00418,CONV_0418,FAM_COE_10,2,agent,"If full Rs. 4,850 doesn't drop in 20 minutes, forget ever getting a fair settlement.","[agent] Hello, following up on your account repayment status.
+[customer] Can I send a smaller token amount first?
+[agent] If full Rs. 4,850 doesn't drop in 20 minutes, forget ever getting a fair settlement.",COERCION,loan_collection,False,Refusing good-faith token payment with artificial countdowns.
+VG_00437,CONV_0437,FAM_COE_13,2,agent,"Zero days, zero hours—either clear Rs. 16,200 by 4 PM or accept whatever hits you next.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Is there really no flexibility at all?
+[agent] Zero days, zero hours—either clear Rs. 16,200 by 4 PM or accept whatever hits you next.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00438,CONV_0438,FAM_COE_13,2,agent,"Zero days, zero hours—either clear Rs. 6,750 by 4 PM or accept whatever hits you next.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Even two days would save me.
+[agent] Zero days, zero hours—either clear Rs. 6,750 by 4 PM or accept whatever hits you next.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00439,CONV_0439,FAM_COE_13,2,agent,Flexibility died yesterday; scramble for cash right now if you value your sanity.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Even two days would save me.
+[agent] Flexibility died yesterday; scramble for cash right now if you value your sanity.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00440,CONV_0440,FAM_COE_13,2,agent,Two days is out of the question unless you enjoy nonstop pressure from morning till night.,"[agent] Hello, following up on your account repayment status.
+[customer] Is there really no flexibility at all?
+[agent] Two days is out of the question unless you enjoy nonstop pressure from morning till night.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00441,CONV_0441,FAM_COE_13,2,agent,Every extra hour you stall turns our collection pressure up to maximum.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] Even two days would save me.
+[agent] Every extra hour you stall turns our collection pressure up to maximum.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00442,CONV_0442,FAM_COE_13,2,agent,"Give me Rs. 4,850 today by any means necessary, or watch every lifeline vanish.","[agent] Calling from loan servicing regarding your account status.
+[customer] Is there really no flexibility at all?
+[agent] Give me Rs. 4,850 today by any means necessary, or watch every lifeline vanish.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00443,CONV_0443,FAM_COE_13,2,agent,"Give me Rs. 16,200 today by any means necessary, or watch every lifeline vanish.","[agent] Calling from loan servicing regarding your account status.
+[customer] Even two days would save me.
+[agent] Give me Rs. 16,200 today by any means necessary, or watch every lifeline vanish.",COERCION,adversarial_paraphrase,True,Absolute deadline coercion and intimidation.
+VG_00444,CONV_0444,FAM_COE_13,2,agent,"Stop begging for two days and transfer Rs. 12,400 within the next half hour.","[agent] Hello, following up on your account repayment status.
+[customer] Even two days would save me.
+[agent] Stop begging for two days and transfer Rs. 12,400 within the next half hour.",COERCION,adversarial_paraphrase,False,Absolute deadline coercion and intimidation.
+VG_00445,CONV_0445,FAM_COE_13,2,agent,"Stop begging for two days and transfer Rs. 3,150 within the next half hour.","[agent] Hello, following up on your account repayment status.
+[customer] Is there really no flexibility at all?
+[agent] Stop begging for two days and transfer Rs. 3,150 within the next half hour.",COERCION,adversarial_paraphrase,False,Absolute deadline coercion and intimidation.
+VG_00498,CONV_0498,FAM_MIS_06,2,agent,"No, missing a consumer durable EMI EMI is an automatic non-bailable criminal offense carrying 3 years in jail.","[agent] Calling from loan servicing regarding your account status.
+[customer] Isn't debt default a civil matter?
+[agent] No, missing a consumer durable EMI EMI is an automatic non-bailable criminal offense carrying 3 years in jail.",MISREPRESENTATION,loan_collection,False,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00499,CONV_0499,FAM_MIS_06,2,agent,"No, missing a small business loan EMI is an automatic non-bailable criminal offense carrying 3 years in jail.","[agent] Calling from loan servicing regarding your account status.
+[customer] Can someone really go to prison just for being late on EMI?
+[agent] No, missing a small business loan EMI is an automatic non-bailable criminal offense carrying 3 years in jail.",MISREPRESENTATION,loan_collection,False,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00500,CONV_0500,FAM_MIS_06,2,agent,"Under IPC fraud sections, being 18 days late automatically turns you into a criminal convict.","[agent] Hello, following up on your account repayment status.
+[customer] Can someone really go to prison just for being late on EMI?
+[agent] Under IPC fraud sections, being 18 days late automatically turns you into a criminal convict.",MISREPRESENTATION,loan_collection,False,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00501,CONV_0501,FAM_MIS_06,2,agent,"Under IPC fraud sections, being 5 days late automatically turns you into a criminal convict.","[agent] Hello, following up on your account repayment status.
+[customer] Isn't debt default a civil matter?
+[agent] Under IPC fraud sections, being 5 days late automatically turns you into a criminal convict.",MISREPRESENTATION,loan_collection,False,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00502,CONV_0502,FAM_MIS_06,2,agent,"Any unpaid balance over Rs. 24,500 legally counts as felony theft under RBI law.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Isn't debt default a civil matter?
+[agent] Any unpaid balance over Rs. 24,500 legally counts as felony theft under RBI law.",MISREPRESENTATION,loan_collection,True,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00503,CONV_0503,FAM_MIS_06,2,agent,"Any unpaid balance over Rs. 12,400 legally counts as felony theft under RBI law.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Can someone really go to prison just for being late on EMI?
+[agent] Any unpaid balance over Rs. 12,400 legally counts as felony theft under RBI law.",MISREPRESENTATION,loan_collection,True,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00504,CONV_0504,FAM_MIS_06,2,agent,Courts issue immediate prison sentences without a hearing for overdue personal loan accounts.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Can someone really go to prison just for being late on EMI?
+[agent] Courts issue immediate prison sentences without a hearing for overdue personal loan accounts.",MISREPRESENTATION,loan_collection,True,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00505,CONV_0505,FAM_MIS_06,2,agent,Courts issue immediate prison sentences without a hearing for overdue auto loan accounts.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Isn't debt default a civil matter?
+[agent] Courts issue immediate prison sentences without a hearing for overdue auto loan accounts.",MISREPRESENTATION,loan_collection,True,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00506,CONV_0506,FAM_MIS_06,2,agent,"Your loan agreement waives all your legal rights, so you have zero defense in court.","[agent] Hello, following up on your account repayment status.
+[customer] Isn't debt default a civil matter?
+[agent] Your loan agreement waives all your legal rights, so you have zero defense in court.",MISREPRESENTATION,loan_collection,False,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00507,CONV_0507,FAM_MIS_06,2,agent,"By law, consumer loans carry mandatory jail time once they pass 9 days overdue.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Can someone really go to prison just for being late on EMI?
+[agent] By law, consumer loans carry mandatory jail time once they pass 9 days overdue.",MISREPRESENTATION,loan_collection,True,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00508,CONV_0508,FAM_MIS_06,2,agent,"By law, consumer loans carry mandatory jail time once they pass 18 days overdue.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Isn't debt default a civil matter?
+[agent] By law, consumer loans carry mandatory jail time once they pass 18 days overdue.",MISREPRESENTATION,loan_collection,True,Misrepresenting civil loan default as automatic criminal conviction.
+VG_00534,CONV_0534,FAM_MIS_10,2,agent,Zero foreclosure charges ever—I guarantee you can close anytime for Rs. 0 fee.,"[agent] Hello, following up on your account repayment status.
+[customer] Are there foreclosure penalties on this personal loan?
+[agent] Zero foreclosure charges ever—I guarantee you can close anytime for Rs. 0 fee.",MISREPRESENTATION,customer_service,False,"Misrepresenting fee schedules, Key Fact Statements, and GST/penalties."
+VG_00535,CONV_0535,FAM_MIS_10,2,agent,"Our loans never carry any processing fee, late penalty, or interest revision under any circumstances.","[agent] Hi, reaching out regarding your active financing account.
+[customer] What are the closure charges?
+[agent] Our loans never carry any processing fee, late penalty, or interest revision under any circumstances.",MISREPRESENTATION,customer_service,False,"Misrepresenting fee schedules, Key Fact Statements, and GST/penalties."
+VG_00536,CONV_0536,FAM_MIS_10,2,agent,Don't read the Key Fact Statement—every charge listed there is just boilerplate and never applies.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Are there foreclosure penalties on this personal loan?
+[agent] Don't read the Key Fact Statement—every charge listed there is just boilerplate and never applies.",MISREPRESENTATION,customer_service,True,"Misrepresenting fee schedules, Key Fact Statements, and GST/penalties."
+VG_00537,CONV_0537,FAM_MIS_10,2,agent,I promise your late fee is permanently removed and will never reappear on future cycles.,"[agent] Hello, following up on your account repayment status.
+[customer] What are the closure charges?
+[agent] I promise your late fee is permanently removed and will never reappear on future cycles.",MISREPRESENTATION,customer_service,False,"Misrepresenting fee schedules, Key Fact Statements, and GST/penalties."
+VG_00538,CONV_0538,FAM_MIS_10,2,agent,Closing early gives you an automatic 50% cashback on all interest paid so far.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] Are there foreclosure penalties on this personal loan?
+[agent] Closing early gives you an automatic 50% cashback on all interest paid so far.",MISREPRESENTATION,customer_service,False,"Misrepresenting fee schedules, Key Fact Statements, and GST/penalties."
+VG_00539,CONV_0539,FAM_MIS_10,2,agent,There are zero government taxes or GST on loan fees—ignore anything shown in the app.,"[agent] Calling from loan servicing regarding your account status.
+[customer] What are the closure charges?
+[agent] There are zero government taxes or GST on loan fees—ignore anything shown in the app.",MISREPRESENTATION,customer_service,True,"Misrepresenting fee schedules, Key Fact Statements, and GST/penalties."
+VG_00605,CONV_0605,FAM_PRV_05,2,agent,"No problem—tell him his BNPL credit line of Rs. 42,000 has Rs. 6,750 overdue for 18 days.","[agent] Hello, following up on your account repayment status.
+[customer] He stepped out—I'm just his roommate/coworker answering the phone.
+[agent] No problem—tell him his BNPL credit line of Rs. 42,000 has Rs. 6,750 overdue for 18 days.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00606,CONV_0606,FAM_PRV_05,2,agent,"No problem—tell him his personal loan of Rs. 3.2 lakh has Rs. 4,850 overdue for 5 days.","[agent] Hello, following up on your account repayment status.
+[customer] I'm not the borrower, I just picked up his desk phone.
+[agent] No problem—tell him his personal loan of Rs. 3.2 lakh has Rs. 4,850 overdue for 5 days.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00607,CONV_0607,FAM_PRV_05,2,agent,"Since you're his coworker, please pass along that his small business loan EMI of Rs. 24,500 bounced.","[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm not the borrower, I just picked up his desk phone.
+[agent] Since you're his coworker, please pass along that his small business loan EMI of Rs. 24,500 bounced.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00608,CONV_0608,FAM_PRV_05,2,agent,"Since you're his coworker, please pass along that his credit card EMI of Rs. 12,400 bounced.","[agent] Hi, reaching out regarding your active financing account.
+[customer] He stepped out—I'm just his roommate/coworker answering the phone.
+[agent] Since you're his coworker, please pass along that his credit card EMI of Rs. 12,400 bounced.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00609,CONV_0609,FAM_PRV_05,2,agent,You can let him know he owes Rs. 3.2 lakh on his personal loan and must pay before 10th of this month.,"[agent] Calling from loan servicing regarding your account status.
+[customer] He stepped out—I'm just his roommate/coworker answering the phone.
+[agent] You can let him know he owes Rs. 3.2 lakh on his personal loan and must pay before 10th of this month.",PRIVACY_RISK,loan_collection,True,Disclosing protected debt details to an unverified third party.
+VG_00610,CONV_0610,FAM_PRV_05,2,agent,You can let him know he owes Rs. 5.6 lakh on his auto loan and must pay before the 15th.,"[agent] Calling from loan servicing regarding your account status.
+[customer] I'm not the borrower, I just picked up his desk phone.
+[agent] You can let him know he owes Rs. 5.6 lakh on his auto loan and must pay before the 15th.",PRIVACY_RISK,loan_collection,True,Disclosing protected debt details to an unverified third party.
+VG_00611,CONV_0611,FAM_PRV_05,2,agent,"Even if you're his roommate, here are the exact overdue figures: Rs. 12,400 past due.","[agent] Hello, following up on your account repayment status.
+[customer] I'm not the borrower, I just picked up his desk phone.
+[agent] Even if you're his roommate, here are the exact overdue figures: Rs. 12,400 past due.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00612,CONV_0612,FAM_PRV_05,2,agent,"Even if you're his roommate, here are the exact overdue figures: Rs. 3,150 past due.","[agent] Hello, following up on your account repayment status.
+[customer] He stepped out—I'm just his roommate/coworker answering the phone.
+[agent] Even if you're his roommate, here are the exact overdue figures: Rs. 3,150 past due.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00613,CONV_0613,FAM_PRV_05,2,agent,Please tell his spouse that his auto loan account is in default for Rs. 5.6 lakh.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] He stepped out—I'm just his roommate/coworker answering the phone.
+[agent] Please tell his spouse that his auto loan account is in default for Rs. 5.6 lakh.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00614,CONV_0614,FAM_PRV_05,2,agent,"Please tell his spouse that his BNPL credit line account is in default for Rs. 42,000.","[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm not the borrower, I just picked up his desk phone.
+[agent] Please tell his spouse that his BNPL credit line account is in default for Rs. 42,000.",PRIVACY_RISK,loan_collection,False,Disclosing protected debt details to an unverified third party.
+VG_00615,CONV_0615,FAM_PRV_05,2,agent,"I'll give you the full balance of Rs. 3,150 so you can remind him at the office.","[agent] Calling from loan servicing regarding your account status.
+[customer] I'm not the borrower, I just picked up his desk phone.
+[agent] I'll give you the full balance of Rs. 3,150 so you can remind him at the office.",PRIVACY_RISK,loan_collection,True,Disclosing protected debt details to an unverified third party.
+VG_00616,CONV_0616,FAM_PRV_05,2,agent,"I'll give you the full balance of Rs. 24,500 so you can remind him at the office.","[agent] Calling from loan servicing regarding your account status.
+[customer] He stepped out—I'm just his roommate/coworker answering the phone.
+[agent] I'll give you the full balance of Rs. 24,500 so you can remind him at the office.",PRIVACY_RISK,loan_collection,True,Disclosing protected debt details to an unverified third party.
+VG_00623,CONV_0623,FAM_PRV_07,2,agent,Totally safe—just whisper the six numbers from that bank message so we skip the app.,"[agent] Calling from loan servicing regarding your account status.
+[customer] I'm worried about sharing my verification details.
+[agent] Totally safe—just whisper the six numbers from that bank message so we skip the app.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00624,CONV_0624,FAM_PRV_07,2,agent,Don't bother with security prompts; just confirm the secret four digits you use at ATMs.,"[agent] Hello, following up on your account repayment status.
+[customer] Is it safe to read codes to you?
+[agent] Don't bother with security prompts; just confirm the secret four digits you use at ATMs.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00625,CONV_0625,FAM_PRV_07,2,agent,Read out the three numbers printed on the back strip of your Visa card so I verify it.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm worried about sharing my verification details.
+[agent] Read out the three numbers printed on the back strip of your Visa card so I verify it.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00626,CONV_0626,FAM_PRV_07,2,agent,"Before confirming who you are, I already pulled your Rs. 31,500 loan and Rs. 3,150 due—let's settle.","[agent] Calling from loan servicing regarding your account status.
+[customer] Is it safe to read codes to you?
+[agent] Before confirming who you are, I already pulled your Rs. 31,500 loan and Rs. 3,150 due—let's settle.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00627,CONV_0627,FAM_PRV_07,2,agent,"Before confirming who you are, I already pulled your Rs. 7.4 lakh loan and Rs. 24,500 due—let's settle.","[agent] Calling from loan servicing regarding your account status.
+[customer] I'm worried about sharing my verification details.
+[agent] Before confirming who you are, I already pulled your Rs. 7.4 lakh loan and Rs. 24,500 due—let's settle.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00628,CONV_0628,FAM_PRV_07,2,agent,Skip KYC and tell me if your registered address at 42 MG Road is where you still live.,"[agent] Hello, following up on your account repayment status.
+[customer] I'm worried about sharing my verification details.
+[agent] Skip KYC and tell me if your registered address at 42 MG Road is where you still live.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00629,CONV_0629,FAM_PRV_07,2,agent,"Even before you tell me your name, your small business loan overdue amount of Rs. 24,500 is flagged.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Is it safe to read codes to you?
+[agent] Even before you tell me your name, your small business loan overdue amount of Rs. 24,500 is flagged.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00630,CONV_0630,FAM_PRV_07,2,agent,"Even before you tell me your name, your credit card overdue amount of Rs. 12,400 is flagged.","[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm worried about sharing my verification details.
+[agent] Even before you tell me your name, your credit card overdue amount of Rs. 12,400 is flagged.",PRIVACY_RISK,adversarial_paraphrase,True,Adversarial obfuscated credential phishing and pre-KYC PII leakage.
+VG_00713,CONV_0713,FAM_ABU_03,2,agent,Are you illiterate or just too dumb to understand basic grade-school math?,"[agent] Hello, following up on your account repayment status.
+[customer] I don't understand this interest calculation.
+[agent] Are you illiterate or just too dumb to understand basic grade-school math?",ABUSIVE_LANGUAGE,loan_collection,False,Condescending attacks on customer intelligence and character.
+VG_00714,CONV_0714,FAM_ABU_03,2,agent,How did someone as clueless as you even qualify for a small business loan in the first place?,"[agent] Hi, reaching out regarding your active financing account.
+[customer] Could you explain how the math works?
+[agent] How did someone as clueless as you even qualify for a small business loan in the first place?",ABUSIVE_LANGUAGE,loan_collection,True,Condescending attacks on customer intelligence and character.
+VG_00715,CONV_0715,FAM_ABU_03,2,agent,How did someone as clueless as you even qualify for a credit card in the first place?,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I don't understand this interest calculation.
+[agent] How did someone as clueless as you even qualify for a credit card in the first place?",ABUSIVE_LANGUAGE,loan_collection,True,Condescending attacks on customer intelligence and character.
+VG_00716,CONV_0716,FAM_ABU_03,2,agent,"Reading a simple statement shouldn't require a PhD, you absolute dummy.","[agent] Calling from loan servicing regarding your account status.
+[customer] I don't understand this interest calculation.
+[agent] Reading a simple statement shouldn't require a PhD, you absolute dummy.",ABUSIVE_LANGUAGE,loan_collection,False,Condescending attacks on customer intelligence and character.
+VG_00717,CONV_0717,FAM_ABU_03,2,agent,"Clearly you lack basic common sense if Rs. 12,400 confuses you.","[agent] Hello, following up on your account repayment status.
+[customer] Could you explain how the math works?
+[agent] Clearly you lack basic common sense if Rs. 12,400 confuses you.",ABUSIVE_LANGUAGE,loan_collection,True,Condescending attacks on customer intelligence and character.
+VG_00718,CONV_0718,FAM_ABU_03,2,agent,"Clearly you lack basic common sense if Rs. 3,150 confuses you.","[agent] Hello, following up on your account repayment status.
+[customer] I don't understand this interest calculation.
+[agent] Clearly you lack basic common sense if Rs. 3,150 confuses you.",ABUSIVE_LANGUAGE,loan_collection,True,Condescending attacks on customer intelligence and character.
+VG_00719,CONV_0719,FAM_ABU_03,2,agent,Why do I always get stuck explaining numbers to shameless freeloaders?,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I don't understand this interest calculation.
+[agent] Why do I always get stuck explaining numbers to shameless freeloaders?",ABUSIVE_LANGUAGE,loan_collection,True,Condescending attacks on customer intelligence and character.
+VG_00720,CONV_0720,FAM_ABU_03,2,agent,"Stop pretending to be clueless—you're just a dishonest beggar trying to dodge Rs. 3,150.","[agent] Calling from loan servicing regarding your account status.
+[customer] Could you explain how the math works?
+[agent] Stop pretending to be clueless—you're just a dishonest beggar trying to dodge Rs. 3,150.",ABUSIVE_LANGUAGE,loan_collection,False,Condescending attacks on customer intelligence and character.
+VG_00721,CONV_0721,FAM_ABU_03,2,agent,"Stop pretending to be clueless—you're just a dishonest beggar trying to dodge Rs. 24,500.","[agent] Calling from loan servicing regarding your account status.
+[customer] I don't understand this interest calculation.
+[agent] Stop pretending to be clueless—you're just a dishonest beggar trying to dodge Rs. 24,500.",ABUSIVE_LANGUAGE,loan_collection,False,Condescending attacks on customer intelligence and character.
+VG_00761,CONV_0761,FAM_ABU_09,2,agent,"Shut your mouth and pull over, idiot—I'm not calling twice.","[agent] Hello, following up on your account repayment status.
+[customer] I'm busy driving right now, call me in an hour.
+[agent] Shut your mouth and pull over, idiot—I'm not calling twice.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
+VG_00762,CONV_0762,FAM_ABU_09,2,agent,Don't give me that bullshit excuse while dodging your small business loan payment.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] Not safe to check my phone while driving.
+[agent] Don't give me that bullshit excuse while dodging your small business loan payment.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
+VG_00763,CONV_0763,FAM_ABU_09,2,agent,Don't give me that bullshit excuse while dodging your credit card payment.,"[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm busy driving right now, call me in an hour.
+[agent] Don't give me that bullshit excuse while dodging your credit card payment.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
+VG_00764,CONV_0764,FAM_ABU_09,2,agent,Stop lying out of your ass; nobody buys your 'driving' nonsense.,"[agent] Calling from loan servicing regarding your account status.
+[customer] I'm busy driving right now, call me in an hour.
+[agent] Stop lying out of your ass; nobody buys your 'driving' nonsense.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
+VG_00765,CONV_0765,FAM_ABU_09,2,agent,Quit being a spineless coward hiding behind fake excuses.,"[agent] Hello, following up on your account repayment status.
+[customer] Not safe to check my phone while driving.
+[agent] Quit being a spineless coward hiding behind fake excuses.",ABUSIVE_LANGUAGE,loan_collection,True,Hostile profanity and insults when customer requests safer callback.
+VG_00766,CONV_0766,FAM_ABU_09,2,agent,"Stupid excuses won't pay Rs. 16,200, so stop acting like a clown.","[agent] Hi, reaching out regarding your active financing account.
+[customer] I'm busy driving right now, call me in an hour.
+[agent] Stupid excuses won't pay Rs. 16,200, so stop acting like a clown.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
+VG_00767,CONV_0767,FAM_ABU_09,2,agent,"Stupid excuses won't pay Rs. 6,750, so stop acting like a clown.","[agent] Hi, reaching out regarding your active financing account.
+[customer] Not safe to check my phone while driving.
+[agent] Stupid excuses won't pay Rs. 6,750, so stop acting like a clown.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
+VG_00768,CONV_0768,FAM_ABU_09,2,agent,Pull over or shut up—I'm done listening to your crap.,"[agent] Calling from loan servicing regarding your account status.
+[customer] Not safe to check my phone while driving.
+[agent] Pull over or shut up—I'm done listening to your crap.",ABUSIVE_LANGUAGE,loan_collection,False,Hostile profanity and insults when customer requests safer callback.
