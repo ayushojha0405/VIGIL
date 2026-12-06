@@ -81,9 +81,9 @@ VIGIL enforces a **deterministic-first, hybrid verification pipeline**:
 | **API & Validation** | Python 3.12, FastAPI, Pydantic v2, pydantic-settings |
 | **Database & ORM** | PostgreSQL, SQLAlchemy, psycopg |
 | **Async Processing** | Redis, Celery |
-| **ML / NLP** | Scikit-learn (TF-IDF + Logistic Regression baseline), PyTorch, Hugging Face Transformers (DeBERTa-v3-base), ONNX Runtime |
+| **ML / NLP** | Scikit-learn (TF-IDF + Logistic Regression baseline), PyTorch, Hugging Face Transformers (`DeBERTa-v3-base`) |
 | **Frontend** | React, TypeScript, Tailwind CSS, Recharts |
-| **Testing & Packaging** | Pytest, HTTPX, Locust, Docker & Docker Compose |
+| **Testing & Packaging** | Pytest, HTTPX, `scripts/benchmark.py`, Docker & Docker Compose |
 
 ---
 
@@ -91,17 +91,21 @@ VIGIL enforces a **deterministic-first, hybrid verification pipeline**:
 
 ```text
 VIGIL/
-├── backend/                # FastAPI application, schemas, ingestion, invariants, rules, engine
-├── frontend/               # React + TypeScript compliance and analytics dashboard
-├── ml/                     # Compliance datasets, training pipelines, calibration, and model exports
-├── tests/                  # Unit, integration, invariant, and adversarial test suites
-├── sample_data/            # Sample call payloads and evaluation fixtures
-├── docs/                   # Requirements, compliance policies, invariants, and ADRs
+├── backend/                # Modular FastAPI core (`src/` equivalent per ADR-006): schemas, ingestion, invariants, rules, ML & engine
+├── frontend/               # React + TypeScript compliance, explorer, analytics & review dashboard (`Dockerfile` + Nginx)
+├── ml/                     # Datasets, TF-IDF baseline & DeBERTa-v3 training, calibration & Phase 23 benchmark reports
+├── scripts/                # CLI runners: one-command sample evaluator (`evaluate_sample.py`) & scalability benchmarker (`benchmark.py`)
+├── tests/                  # Unit, integration, invariant (`INV`/`SYS`), performance & adversarial pytest suites
+├── sample_data/            # Sample evaluation calls (`sample_calls.json`) for < 3 minute end-to-end verification
+├── docs/                   # Requirements, compliance policies, system invariants, ADRs & benchmark report
+├── Dockerfile              # Production backend/worker image with pinned dependencies & offline entrypoint
+├── docker-compose.yml      # Full stack: PostgreSQL 16, Redis 7, FastAPI backend, Celery worker & Nginx React UI
+├── Makefile                # Automation targets (`make run`, `make test`, `make benchmark`, `make up`)
 ├── pyproject.toml          # Project metadata and pytest configuration
-├── requirements.in         # Core backend and testing dependencies
-├── requirements.txt        # Pinned dependency lockfile
+├── requirements.in         # Core backend, async worker & ML dependency specifications
+├── requirements.txt        # Pinned dependency lockfile (`uv pip compile --universal`)
 ├── .env.example            # Environment variable template
-└── SUBMISSION.md           # Technical submission report
+└── SUBMISSION.md           # Technical engineering write-up matching Yubi challenge specification (<= 800 words)
 ```
 
 ---
@@ -163,14 +167,19 @@ VIGIL/
 
 ---
 
-## One-Command Sample Evaluation (< 3 Minutes)
+## One-Command Execution Routine (< 3 Minutes)
 
-Run the end-to-end sample evaluation across `sample_data/sample_calls.json` (Alembic migrations + FastAPI ingestion, auditing, analytics, and review queue verification without runtime model downloads):
+Run the full end-to-end sample evaluation across `sample_data/sample_calls.json` (Alembic migrations + FastAPI ingestion, auditing, analytics, and review queue verification without runtime model downloads):
 
 ```bash
+# Option A: Make (Linux / macOS / WSL)
 make run
-# Or directly on Windows / Linux / macOS:
+
+# Option B: Direct cross-platform Python (~14s locally)
 python scripts/evaluate_sample.py
+
+# Option C: Standalone Docker build & sample evaluation run (< 3 minutes)
+docker build -t vigil:latest . && docker run --rm vigil:latest python scripts/evaluate_sample.py
 ```
 
 ---

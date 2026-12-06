@@ -27,6 +27,8 @@ COPY sample_data ./sample_data
 COPY scripts ./scripts
 COPY docs ./docs
 
+# Ensure lightweight TF-IDF baseline artifact exists offline without remote downloads
+RUN if [ ! -f /app/ml/models/baseline_tfidf_logreg.joblib ]; then python -m ml.training.train_baseline; fi
 RUN chmod +x /app/scripts/docker-entrypoint.sh
 
 EXPOSE 8000
