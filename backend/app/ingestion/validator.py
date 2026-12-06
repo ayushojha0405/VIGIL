@@ -79,7 +79,21 @@ def _is_known_speaker_token(
     token = speaker.strip().lower().replace("-", "_").replace(" ", "_")
     if token in known_speaker_ids or token in _KNOWN_SPEAKER_ALIASES:
         return True
-    for prefix in ("agent_", "rep_", "bot_", "ai_", "customer_", "cust_", "user_", "caller_"):
+    for prefix in (
+        "agent_",
+        "rep_",
+        "bot_",
+        "ai_",
+        "csr_",
+        "customer_",
+        "cust_",
+        "client_",
+        "user_",
+        "caller_",
+        "borrower_",
+        "system_",
+        "ivr_",
+    ):
         if token.startswith(prefix):
             return True
     return False
