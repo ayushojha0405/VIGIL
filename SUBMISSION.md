@@ -1,8 +1,8 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification (VIGIL)  
 **Candidate Name:** Ayush Ranjan Ojha  
-**Institution & Roll Identifier:** [College Name | Roll Number]  
+**Institution & Roll Identifier:** VIT Chennai | 23BCE1770  
 **GitHub Repository Link:** https://github.com/ayushojha0405/VIGIL  
-**Target Commit Hash:** `2c76323` *(update with final HEAD SHA upon release push)*
+**Target Commit Hash:** `07f23a8` *(verified baseline; latest `main` commit frozen at cutoff)*  
 
 ## 1. Problem Definition
 
