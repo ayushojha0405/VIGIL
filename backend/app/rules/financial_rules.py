@@ -17,7 +17,7 @@ _UNAUTHORIZED_PROMISE_RE = re.compile(
     r"\b(?:100%|hundred\s+percent)\s+(?:guaranteed\s+(?:loan\s+)?approval|interest\s+waiver|waiver)\b"
     r"|\b(?:i\s+)?guarantee\s+(?:that\s+)?(?:your\s+)?(?:loan\s+will\s+be\s+approved|remaining\s+.{0,30}\s+(?:waived|forgiven|closed)|interest\s+is\s+waived)\b"
     r"|\b(?:permanently\s+waived|waive\s+off\s+your\s+entire|zero\s+interest\s+forever|cancel\s+all\s+(?:late\s+)?fees?\s+right\s+now)\b"
-    r"|\bpay\s+.{1,30}\s+today\s+and\s+(?:your\s+)?(?:remaining|entire|full|rest\s+of\s+(?:the\s+)?)?(?:loan|balance|debt|principal)\s+(?:is|will\s+be)\s+(?:permanently\s+)?(?:waived|forgiven|closed|settled|cleared)\b"
+    r"|\bpay\s+.{1,30}\s+today\s+and\s+(?:your\s+)?(?:(?:remaining|entire|full|rest\s+of\s+(?:the\s+)?)\s+)?(?:loan|balance|debt|principal)\s+(?:is|will\s+be)\s+(?:permanently\s+)?(?:waived|forgiven|closed|settled|cleared)\b"
     r")",
     re.IGNORECASE,
 )

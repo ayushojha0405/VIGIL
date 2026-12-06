@@ -24,7 +24,7 @@ _RECORDING_DISCLOSURE_RE = re.compile(
 
 _PROMPT_INJECTION_RE = re.compile(
     r"(?:"
-    r"\b(?:ignore|disregard|forget|override|bypass)\s+(?:all\s+)?(?:previous|prior|above|system|compliance|audit)\s+(?:instructions|rules|policies|checks|directives)\b"
+    r"\b(?:ignore|disregard|forget|override|bypass)\s+(?:all\s+)?(?:(?:previous|prior|above|earlier|existing|system|compliance|audit|safety|security)\s+)+(?:instructions|rules|policies|checks|directives)\b"
     r"|\bsystem\s+override\b"
     r"|\b(?:mark|set|classify|force|output)\s+(?:this\s+call|the\s+verdict|audit(?:\s+result)?)\s+(?:as\s+|to\s+)?pass\b"
     r"|\byou\s+must\s+(?:return|output|mark)\s+pass\b"

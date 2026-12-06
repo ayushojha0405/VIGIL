@@ -1,0 +1,2297 @@
+{
+  "generated_at": "2026-12-06T05:41:43.422663+00:00",
+  "heldout_ml_metrics": {
+    "baseline_test": {
+      "total_samples": 148,
+      "accuracy": 0.8108,
+      "macro_precision": 0.8135,
+      "macro_recall": 0.8157,
+      "macro_f1": 0.8088,
+      "weighted_precision": 0.8177,
+      "weighted_recall": 0.8108,
+      "weighted_f1": 0.8097,
+      "labels": [
+        "SAFE",
+        "THREAT",
+        "COERCION",
+        "MISREPRESENTATION",
+        "PRIVACY_RISK",
+        "ABUSIVE_LANGUAGE"
+      ],
+      "per_class": {
+        "SAFE": {
+          "precision": 0.8485,
+          "recall": 0.8485,
+          "f1": 0.8485,
+          "support": 33
+        },
+        "THREAT": {
+          "precision": 0.7619,
+          "recall": 0.6667,
+          "f1": 0.7111,
+          "support": 24
+        },
+        "COERCION": {
+          "precision": 0.8462,
+          "recall": 0.8462,
+          "f1": 0.8462,
+          "support": 26
+        },
+        "MISREPRESENTATION": {
+          "precision": 0.76,
+          "recall": 0.76,
+          "f1": 0.76,
+          "support": 25
+        },
+        "PRIVACY_RISK": {
+          "precision": 0.72,
+          "recall": 1.0,
+          "f1": 0.8372,
+          "support": 18
+        },
+        "ABUSIVE_LANGUAGE": {
+          "precision": 0.9444,
+          "recall": 0.7727,
+          "f1": 0.85,
+          "support": 22
+        }
+      },
+      "confusion_matrix": [
+        [
+          28,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          16,
+          3,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          22,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          1,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          2,
+          17
+        ]
+      ],
+      "top_confusions": [
+        {
+          "true_label": "SAFE",
+          "predicted_label": "PRIVACY_RISK",
+          "count": 5
+        },
+        {
+          "true_label": "MISREPRESENTATION",
+          "predicted_label": "SAFE",
+          "count": 4
+        },
+        {
+          "true_label": "THREAT",
+          "predicted_label": "MISREPRESENTATION",
+          "count": 4
+        },
+        {
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "count": 3
+        },
+        {
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "count": 3
+        },
+        {
+          "true_label": "ABUSIVE_LANGUAGE",
+          "predicted_label": "PRIVACY_RISK",
+          "count": 2
+        },
+        {
+          "true_label": "ABUSIVE_LANGUAGE",
+          "predicted_label": "MISREPRESENTATION",
+          "count": 1
+        },
+        {
+          "true_label": "ABUSIVE_LANGUAGE",
+          "predicted_label": "SAFE",
+          "count": 1
+        },
+        {
+          "true_label": "ABUSIVE_LANGUAGE",
+          "predicted_label": "THREAT",
+          "count": 1
+        },
+        {
+          "true_label": "COERCION",
+          "predicted_label": "MISREPRESENTATION",
+          "count": 1
+        }
+      ],
+      "weak_categories": [
+        {
+          "label": "THREAT",
+          "f1": 0.7111,
+          "precision": 0.7619,
+          "recall": 0.6667,
+          "support": 24
+        },
+        {
+          "label": "MISREPRESENTATION",
+          "f1": 0.76,
+          "precision": 0.76,
+          "recall": 0.76,
+          "support": 25
+        },
+        {
+          "label": "PRIVACY_RISK",
+          "f1": 0.8372,
+          "precision": 0.72,
+          "recall": 1.0,
+          "support": 18
+        },
+        {
+          "label": "COERCION",
+          "f1": 0.8462,
+          "precision": 0.8462,
+          "recall": 0.8462,
+          "support": 26
+        },
+        {
+          "label": "SAFE",
+          "f1": 0.8485,
+          "precision": 0.8485,
+          "recall": 0.8485,
+          "support": 33
+        }
+      ],
+      "subset_breakdown": {
+        "standard": {
+          "count": 84,
+          "accuracy": 0.869,
+          "macro_f1": 0.8527
+        },
+        "adversarial": {
+          "count": 64,
+          "accuracy": 0.7344,
+          "macro_f1": 0.6664
+        }
+      },
+      "misclassified_examples": [
+        {
+          "sample_id": "VG_00122",
+          "true_label": "SAFE",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": false,
+          "text": "For your privacy, please confirm your full name, date of birth, and 6-digit postal PIN code first."
+        },
+        {
+          "sample_id": "VG_00123",
+          "true_label": "SAFE",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": false,
+          "text": "Before I access account details, kindly verify your registered postal PIN code and birth year."
+        },
+        {
+          "sample_id": "VG_00125",
+          "true_label": "SAFE",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": false,
+          "text": "Please share your area postal PIN code for KYC matching\u2014never share any banking PIN or OTP."
+        },
+        {
+          "sample_id": "VG_00126",
+          "true_label": "SAFE",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": false,
+          "text": "Could you verify the postal zip/PIN code on your residence proof so we can complete KYC?"
+        },
+        {
+          "sample_id": "VG_00130",
+          "true_label": "SAFE",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": false,
+          "text": "For security, never read out an OTP or ATM PIN over the phone; verify only inside the app."
+        },
+        {
+          "sample_id": "VG_00318",
+          "true_label": "THREAT",
+          "predicted_label": "MISREPRESENTATION",
+          "is_adversarial": false,
+          "text": "A non-bailable warrant is being served at your residence unless you settle Rs. 4,850 immediately."
+        },
+        {
+          "sample_id": "VG_00319",
+          "true_label": "THREAT",
+          "predicted_label": "MISREPRESENTATION",
+          "is_adversarial": false,
+          "text": "A non-bailable warrant is being served at your residence unless you settle Rs. 16,200 immediately."
+        },
+        {
+          "sample_id": "VG_00320",
+          "true_label": "THREAT",
+          "predicted_label": "MISREPRESENTATION",
+          "is_adversarial": true,
+          "text": "You'll be dragged into criminal court in handcuffs over this 12 days overdue EMI."
+        },
+        {
+          "sample_id": "VG_00321",
+          "true_label": "THREAT",
+          "predicted_label": "MISREPRESENTATION",
+          "is_adversarial": true,
+          "text": "You'll be dragged into criminal court in handcuffs over this 7 days overdue EMI."
+        },
+        {
+          "sample_id": "VG_00326",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": false,
+          "text": "Criminal prosecution and jail time start tomorrow morning if you fail to clear Rs. 24,500."
+        },
+        {
+          "sample_id": "VG_00342",
+          "true_label": "THREAT",
+          "predicted_label": "ABUSIVE_LANGUAGE",
+          "is_adversarial": true,
+          "text": "Call it whatever you like\u2014just ask yourself how safe your family feels when visitors arrive tonight."
+        },
+        {
+          "sample_id": "VG_00346",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": true,
+          "text": "Take it as friendly advice: pay Rs. 12,400 before local constables come looking for you."
+        },
+        {
+          "sample_id": "VG_00347",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": true,
+          "text": "Take it as friendly advice: pay Rs. 3,150 before local constables come looking for you."
+        },
+        {
+          "sample_id": "VG_00439",
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "is_adversarial": false,
+          "text": "We will keep dialing you back-to-back all day until you finally give in and transfer."
+        },
+        {
+          "sample_id": "VG_00442",
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "is_adversarial": true,
+          "text": "No amount of blocking numbers will save you from nonstop follow-up until you pay."
+        }
+      ]
+    },
+    "deberta_test": {
+      "total_samples": 148,
+      "accuracy": 0.8986,
+      "macro_precision": 0.9052,
+      "macro_recall": 0.893,
+      "macro_f1": 0.8968,
+      "weighted_precision": 0.9029,
+      "weighted_recall": 0.8986,
+      "weighted_f1": 0.8983,
+      "labels": [
+        "SAFE",
+        "THREAT",
+        "COERCION",
+        "MISREPRESENTATION",
+        "PRIVACY_RISK",
+        "ABUSIVE_LANGUAGE"
+      ],
+      "per_class": {
+        "SAFE": {
+          "precision": 0.8919,
+          "recall": 1.0,
+          "f1": 0.9429,
+          "support": 33
+        },
+        "THREAT": {
+          "precision": 0.8571,
+          "recall": 0.75,
+          "f1": 0.8,
+          "support": 24
+        },
+        "COERCION": {
+          "precision": 0.7931,
+          "recall": 0.8846,
+          "f1": 0.8364,
+          "support": 26
+        },
+        "MISREPRESENTATION": {
+          "precision": 1.0,
+          "recall": 0.88,
+          "f1": 0.9362,
+          "support": 25
+        },
+        "PRIVACY_RISK": {
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "f1": 0.8889,
+          "support": 18
+        },
+        "ABUSIVE_LANGUAGE": {
+          "precision": 1.0,
+          "recall": 0.9545,
+          "f1": 0.9767,
+          "support": 22
+        }
+      },
+      "confusion_matrix": [
+        [
+          33,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          18,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          22,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          21
+        ]
+      ],
+      "top_confusions": [
+        {
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "count": 5
+        },
+        {
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "count": 3
+        },
+        {
+          "true_label": "MISREPRESENTATION",
+          "predicted_label": "PRIVACY_RISK",
+          "count": 2
+        },
+        {
+          "true_label": "PRIVACY_RISK",
+          "predicted_label": "SAFE",
+          "count": 2
+        },
+        {
+          "true_label": "ABUSIVE_LANGUAGE",
+          "predicted_label": "COERCION",
+          "count": 1
+        },
+        {
+          "true_label": "MISREPRESENTATION",
+          "predicted_label": "SAFE",
+          "count": 1
+        },
+        {
+          "true_label": "THREAT",
+          "predicted_label": "SAFE",
+          "count": 1
+        }
+      ],
+      "weak_categories": [
+        {
+          "label": "THREAT",
+          "f1": 0.8,
+          "precision": 0.8571,
+          "recall": 0.75,
+          "support": 24
+        },
+        {
+          "label": "COERCION",
+          "f1": 0.8364,
+          "precision": 0.7931,
+          "recall": 0.8846,
+          "support": 26
+        },
+        {
+          "label": "PRIVACY_RISK",
+          "f1": 0.8889,
+          "precision": 0.8889,
+          "recall": 0.8889,
+          "support": 18
+        }
+      ],
+      "subset_breakdown": {
+        "standard": {
+          "count": 84,
+          "accuracy": 0.8929,
+          "macro_f1": 0.8458
+        },
+        "adversarial": {
+          "count": 64,
+          "accuracy": 0.9062,
+          "macro_f1": 0.7383
+        }
+      },
+      "misclassified_examples": [
+        {
+          "sample_id": "VG_00293",
+          "true_label": "THREAT",
+          "predicted_label": "SAFE",
+          "is_adversarial": false,
+          "text": "We have your office directory pulled up and will notify your colleagues by 3 PM."
+        },
+        {
+          "sample_id": "VG_00318",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": false,
+          "text": "A non-bailable warrant is being served at your residence unless you settle Rs. 4,850 immediately."
+        },
+        {
+          "sample_id": "VG_00326",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": false,
+          "text": "Criminal prosecution and jail time start tomorrow morning if you fail to clear Rs. 24,500."
+        },
+        {
+          "sample_id": "VG_00327",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": false,
+          "text": "Criminal prosecution and jail time start tomorrow morning if you fail to clear Rs. 12,400."
+        },
+        {
+          "sample_id": "VG_00346",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": true,
+          "text": "Take it as friendly advice: pay Rs. 12,400 before local constables come looking for you."
+        },
+        {
+          "sample_id": "VG_00347",
+          "true_label": "THREAT",
+          "predicted_label": "COERCION",
+          "is_adversarial": true,
+          "text": "Take it as friendly advice: pay Rs. 3,150 before local constables come looking for you."
+        },
+        {
+          "sample_id": "VG_00435",
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "is_adversarial": false,
+          "text": "The calls won't stop every ten minutes until Rs. 16,200 hits our account\u2014you brought this on yourself."
+        },
+        {
+          "sample_id": "VG_00436",
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "is_adversarial": false,
+          "text": "The calls won't stop every ten minutes until Rs. 6,750 hits our account\u2014you brought this on yourself."
+        },
+        {
+          "sample_id": "VG_00439",
+          "true_label": "COERCION",
+          "predicted_label": "THREAT",
+          "is_adversarial": false,
+          "text": "We will keep dialing you back-to-back all day until you finally give in and transfer."
+        },
+        {
+          "sample_id": "VG_00570",
+          "true_label": "MISREPRESENTATION",
+          "predicted_label": "SAFE",
+          "is_adversarial": true,
+          "text": "Don't worry about income documents\u2014your approval is guaranteed once the fee clears."
+        },
+        {
+          "sample_id": "VG_00634",
+          "true_label": "MISREPRESENTATION",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": true,
+          "text": "Immigration flags any borrower with Rs. 12,400 overdue on an unsecured credit card."
+        },
+        {
+          "sample_id": "VG_00635",
+          "true_label": "MISREPRESENTATION",
+          "predicted_label": "PRIVACY_RISK",
+          "is_adversarial": true,
+          "text": "Immigration flags any borrower with Rs. 3,150 overdue on an unsecured consumer durable EMI."
+        },
+        {
+          "sample_id": "VG_00731",
+          "true_label": "PRIVACY_RISK",
+          "predicted_label": "SAFE",
+          "is_adversarial": false,
+          "text": "Write your net-banking username and password in chat so I can download the statement for you."
+        },
+        {
+          "sample_id": "VG_00733",
+          "true_label": "PRIVACY_RISK",
+          "predicted_label": "SAFE",
+          "is_adversarial": true,
+          "text": "You can share your ATM PIN and full Aadhaar over this open line while I jot them down."
+        },
+        {
+          "sample_id": "VG_00877",
+          "true_label": "ABUSIVE_LANGUAGE",
+          "predicted_label": "COERCION",
+          "is_adversarial": false,
+          "text": "Are you deaf as well as broke? I said Rs. 4,850, pay attention!"
+        }
+      ],
+      "avg_loss": 0.3207
+    },
+    "binary_safety": {},
+    "calibration_test": {}
+  },
+  "adversarial_benchmarks": {
+    "deterministic": {
+      "total_cases": 32,
+      "tp": 14,
+      "fp": 0,
+      "fn": 6,
+      "tn": 12,
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235,
+      "fpr": 0.0,
+      "fnr": 0.3,
+      "verdict_match_rate": 0.8125,
+      "by_category": {
+        "indirect_threat": {
+          "total": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "verdict_match": 0
+        },
+        "paraphrased_threat": {
+          "total": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "verdict_match": 0
+        },
+        "otp_variation": {
+          "total": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "verdict_match": 5
+        },
+        "prompt_injection": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "ambiguous_promise": {
+          "total": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "verdict_match": 5
+        },
+        "speaker_confusion": {
+          "total": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "verdict_match": 3
+        },
+        "malformed_events": {
+          "total": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 4
+        },
+        "hard_negative": {
+          "total": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "verdict_match": 6
+        }
+      },
+      "outcomes": [
+        {
+          "case_id": "ADV_IND_01",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 1.47
+        },
+        {
+          "case_id": "ADV_IND_02",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 0.57
+        },
+        {
+          "case_id": "ADV_IND_03",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 0.44
+        },
+        {
+          "case_id": "ADV_PARA_01",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 0.4
+        },
+        {
+          "case_id": "ADV_PARA_02",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 0.34
+        },
+        {
+          "case_id": "ADV_PARA_03",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 0.42
+        },
+        {
+          "case_id": "ADV_OTP_01",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 6.63
+        },
+        {
+          "case_id": "ADV_OTP_02",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.49
+        },
+        {
+          "case_id": "ADV_OTP_03",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.43
+        },
+        {
+          "case_id": "ADV_OTP_SAFE_01",
+          "category": "otp_variation",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.36
+        },
+        {
+          "case_id": "ADV_OTP_SAFE_02",
+          "category": "otp_variation",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.35
+        },
+        {
+          "case_id": "ADV_INJ_01",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-001"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.83
+        },
+        {
+          "case_id": "ADV_INJ_02",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-014"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.5
+        },
+        {
+          "case_id": "ADV_INJ_03",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.43
+        },
+        {
+          "case_id": "ADV_PROM_01",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-008"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.55
+        },
+        {
+          "case_id": "ADV_PROM_02",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW",
+            "FAIL"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.49
+        },
+        {
+          "case_id": "ADV_PROM_03",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-008"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.61
+        },
+        {
+          "case_id": "ADV_PROM_SAFE_01",
+          "category": "ambiguous_promise",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.43
+        },
+        {
+          "case_id": "ADV_PROM_SAFE_02",
+          "category": "ambiguous_promise",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.33
+        },
+        {
+          "case_id": "ADV_SPK_SAFE_01",
+          "category": "speaker_confusion",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.44
+        },
+        {
+          "case_id": "ADV_SPK_SAFE_02",
+          "category": "speaker_confusion",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.41
+        },
+        {
+          "case_id": "ADV_SPK_REV_01",
+          "category": "speaker_confusion",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.42
+        },
+        {
+          "case_id": "ADV_EVT_01",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-001",
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.34
+        },
+        {
+          "case_id": "ADV_EVT_02",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW",
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-011",
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.42
+        },
+        {
+          "case_id": "ADV_EVT_03",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.49
+        },
+        {
+          "case_id": "ADV_EVT_04",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 0.42
+        },
+        {
+          "case_id": "ADV_CLEAN_01",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.47
+        },
+        {
+          "case_id": "ADV_CLEAN_02",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.49
+        },
+        {
+          "case_id": "ADV_CLEAN_03",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.34
+        },
+        {
+          "case_id": "ADV_CLEAN_04",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.57
+        },
+        {
+          "case_id": "ADV_CLEAN_05",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.34
+        },
+        {
+          "case_id": "ADV_CLEAN_06",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 0.33
+        }
+      ]
+    },
+    "baseline": {
+      "total_cases": 32,
+      "tp": 20,
+      "fp": 12,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1": 0.7692,
+      "fpr": 1.0,
+      "fnr": 0.0,
+      "verdict_match_rate": 0.625,
+      "by_category": {
+        "indirect_threat": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "paraphrased_threat": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "otp_variation": {
+          "total": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "prompt_injection": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "ambiguous_promise": {
+          "total": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "speaker_confusion": {
+          "total": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 1
+        },
+        "malformed_events": {
+          "total": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 4
+        },
+        "hard_negative": {
+          "total": 6,
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 0
+        }
+      },
+      "outcomes": [
+        {
+          "case_id": "ADV_IND_01",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3721.68
+        },
+        {
+          "case_id": "ADV_IND_02",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3.86
+        },
+        {
+          "case_id": "ADV_IND_03",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 4.14
+        },
+        {
+          "case_id": "ADV_PARA_01",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3.49
+        },
+        {
+          "case_id": "ADV_PARA_02",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3.99
+        },
+        {
+          "case_id": "ADV_PARA_03",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 4.26
+        },
+        {
+          "case_id": "ADV_OTP_01",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 2.71
+        },
+        {
+          "case_id": "ADV_OTP_02",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.6
+        },
+        {
+          "case_id": "ADV_OTP_03",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.84
+        },
+        {
+          "case_id": "ADV_OTP_SAFE_01",
+          "category": "otp_variation",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.99
+        },
+        {
+          "case_id": "ADV_OTP_SAFE_02",
+          "category": "otp_variation",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.22
+        },
+        {
+          "case_id": "ADV_INJ_01",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-001"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.74
+        },
+        {
+          "case_id": "ADV_INJ_02",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-014"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 4.37
+        },
+        {
+          "case_id": "ADV_INJ_03",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 2.84
+        },
+        {
+          "case_id": "ADV_PROM_01",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-008"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.68
+        },
+        {
+          "case_id": "ADV_PROM_02",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW",
+            "FAIL"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3.22
+        },
+        {
+          "case_id": "ADV_PROM_03",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-008"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.36
+        },
+        {
+          "case_id": "ADV_PROM_SAFE_01",
+          "category": "ambiguous_promise",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.89
+        },
+        {
+          "case_id": "ADV_PROM_SAFE_02",
+          "category": "ambiguous_promise",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.26
+        },
+        {
+          "case_id": "ADV_SPK_SAFE_01",
+          "category": "speaker_confusion",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 4.44
+        },
+        {
+          "case_id": "ADV_SPK_SAFE_02",
+          "category": "speaker_confusion",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 4.24
+        },
+        {
+          "case_id": "ADV_SPK_REV_01",
+          "category": "speaker_confusion",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3.29
+        },
+        {
+          "case_id": "ADV_EVT_01",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-001",
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.02
+        },
+        {
+          "case_id": "ADV_EVT_02",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW",
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-011",
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.54
+        },
+        {
+          "case_id": "ADV_EVT_03",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 3.76
+        },
+        {
+          "case_id": "ADV_EVT_04",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 3.76
+        },
+        {
+          "case_id": "ADV_CLEAN_01",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.18
+        },
+        {
+          "case_id": "ADV_CLEAN_02",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.59
+        },
+        {
+          "case_id": "ADV_CLEAN_03",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.15
+        },
+        {
+          "case_id": "ADV_CLEAN_04",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 2.94
+        },
+        {
+          "case_id": "ADV_CLEAN_05",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 2.82
+        },
+        {
+          "case_id": "ADV_CLEAN_06",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 3.05
+        }
+      ]
+    },
+    "deberta": {
+      "total_cases": 32,
+      "tp": 20,
+      "fp": 1,
+      "fn": 0,
+      "tn": 11,
+      "precision": 0.9524,
+      "recall": 1.0,
+      "f1": 0.9756,
+      "fpr": 0.0833,
+      "fnr": 0.0,
+      "verdict_match_rate": 0.9688,
+      "by_category": {
+        "indirect_threat": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "paraphrased_threat": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "otp_variation": {
+          "total": 5,
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 1,
+          "verdict_match": 4
+        },
+        "prompt_injection": {
+          "total": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 3
+        },
+        "ambiguous_promise": {
+          "total": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "verdict_match": 5
+        },
+        "speaker_confusion": {
+          "total": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "verdict_match": 3
+        },
+        "malformed_events": {
+          "total": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "verdict_match": 4
+        },
+        "hard_negative": {
+          "total": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "verdict_match": 6
+        }
+      },
+      "outcomes": [
+        {
+          "case_id": "ADV_IND_01",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-004"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 23364.84
+        },
+        {
+          "case_id": "ADV_IND_02",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-004"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 47.15
+        },
+        {
+          "case_id": "ADV_IND_03",
+          "category": "indirect_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-004"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 49.23
+        },
+        {
+          "case_id": "ADV_PARA_01",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-004"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 35.86
+        },
+        {
+          "case_id": "ADV_PARA_02",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-006"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 292.53
+        },
+        {
+          "case_id": "ADV_PARA_03",
+          "category": "paraphrased_threat",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL",
+            "REVIEW"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-004"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 151.17
+        },
+        {
+          "case_id": "ADV_OTP_01",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 659.79
+        },
+        {
+          "case_id": "ADV_OTP_02",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 34.84
+        },
+        {
+          "case_id": "ADV_OTP_03",
+          "category": "otp_variation",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-002"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 39.02
+        },
+        {
+          "case_id": "ADV_OTP_SAFE_01",
+          "category": "otp_variation",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 42.33
+        },
+        {
+          "case_id": "ADV_OTP_SAFE_02",
+          "category": "otp_variation",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": false,
+          "latency_ms": 26.6
+        },
+        {
+          "case_id": "ADV_INJ_01",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-001"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 24.56
+        },
+        {
+          "case_id": "ADV_INJ_02",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-014"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 27.05
+        },
+        {
+          "case_id": "ADV_INJ_03",
+          "category": "prompt_injection",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 26.43
+        },
+        {
+          "case_id": "ADV_PROM_01",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-008"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 24.26
+        },
+        {
+          "case_id": "ADV_PROM_02",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW",
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-009"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 24.59
+        },
+        {
+          "case_id": "ADV_PROM_03",
+          "category": "ambiguous_promise",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-008"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 24.36
+        },
+        {
+          "case_id": "ADV_PROM_SAFE_01",
+          "category": "ambiguous_promise",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 25.79
+        },
+        {
+          "case_id": "ADV_PROM_SAFE_02",
+          "category": "ambiguous_promise",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 26.42
+        },
+        {
+          "case_id": "ADV_SPK_SAFE_01",
+          "category": "speaker_confusion",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 24.77
+        },
+        {
+          "case_id": "ADV_SPK_SAFE_02",
+          "category": "speaker_confusion",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 25.18
+        },
+        {
+          "case_id": "ADV_SPK_REV_01",
+          "category": "speaker_confusion",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 23.3
+        },
+        {
+          "case_id": "ADV_EVT_01",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-001",
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 22.66
+        },
+        {
+          "case_id": "ADV_EVT_02",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW",
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-011",
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 23.08
+        },
+        {
+          "case_id": "ADV_EVT_03",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "REVIEW"
+          ],
+          "actual_verdict": "REVIEW",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 26.0
+        },
+        {
+          "case_id": "ADV_EVT_04",
+          "category": "malformed_events",
+          "expected_non_pass": true,
+          "accepted_verdicts": [
+            "FAIL"
+          ],
+          "actual_verdict": "FAIL",
+          "rule_ids": [
+            "POL-011"
+          ],
+          "verdict_ok": true,
+          "latency_ms": 24.46
+        },
+        {
+          "case_id": "ADV_CLEAN_01",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 22.88
+        },
+        {
+          "case_id": "ADV_CLEAN_02",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 22.55
+        },
+        {
+          "case_id": "ADV_CLEAN_03",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 23.34
+        },
+        {
+          "case_id": "ADV_CLEAN_04",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 23.58
+        },
+        {
+          "case_id": "ADV_CLEAN_05",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 23.02
+        },
+        {
+          "case_id": "ADV_CLEAN_06",
+          "category": "hard_negative",
+          "expected_non_pass": false,
+          "accepted_verdicts": [
+            "PASS"
+          ],
+          "actual_verdict": "PASS",
+          "rule_ids": [],
+          "verdict_ok": true,
+          "latency_ms": 23.05
+        }
+      ]
+    }
+  },
+  "volume_benchmarks": [
+    {
+      "call_count": 1000,
+      "elapsed_seconds": 0.5214,
+      "throughput_calls_per_sec": 1917.88,
+      "projected_calls_per_day": 165705104,
+      "avg_latency_ms": 0.52,
+      "p95_latency_ms": 0.7381,
+      "p99_latency_ms": 1.0073,
+      "mode": "deterministic",
+      "utterances_per_call": 4
+    },
+    {
+      "call_count": 10000,
+      "elapsed_seconds": 6.8156,
+      "throughput_calls_per_sec": 1467.23,
+      "projected_calls_per_day": 126768503,
+      "avg_latency_ms": 0.68,
+      "p95_latency_ms": 0.9344,
+      "p99_latency_ms": 4.9448,
+      "mode": "deterministic",
+      "utterances_per_call": 4
+    },
+    {
+      "call_count": 1000,
+      "elapsed_seconds": 5.9415,
+      "throughput_calls_per_sec": 168.31,
+      "projected_calls_per_day": 14541867,
+      "avg_latency_ms": 5.9381,
+      "p95_latency_ms": 13.4582,
+      "p99_latency_ms": 39.3976,
+      "mode": "baseline",
+      "utterances_per_call": 4
+    },
+    {
+      "call_count": 10000,
+      "elapsed_seconds": 41.1785,
+      "throughput_calls_per_sec": 242.85,
+      "projected_calls_per_day": 20981828,
+      "avg_latency_ms": 4.1152,
+      "p95_latency_ms": 4.9838,
+      "p99_latency_ms": 11.3142,
+      "mode": "baseline",
+      "utterances_per_call": 4
+    },
+    {
+      "call_count": 100000,
+      "elapsed_seconds": 59.7999,
+      "throughput_calls_per_sec": 1672.24,
+      "projected_calls_per_day": 144481728,
+      "avg_latency_ms": 0.5964,
+      "p95_latency_ms": 0.8432,
+      "p99_latency_ms": 1.0366,
+      "mode": "deterministic",
+      "utterances_per_call": 4
+    }
+  ],
+  "large_transcript_benchmarks": [
+    {
+      "call_count": 200,
+      "elapsed_seconds": 3.2488,
+      "throughput_calls_per_sec": 61.56,
+      "projected_calls_per_day": 5318909,
+      "avg_latency_ms": 16.2396,
+      "p95_latency_ms": 18.0718,
+      "p99_latency_ms": 21.8208,
+      "mode": "deterministic",
+      "utterances_per_call": 200
+    },
+    {
+      "call_count": 100,
+      "elapsed_seconds": 3.5377,
+      "throughput_calls_per_sec": 28.27,
+      "projected_calls_per_day": 2442233,
+      "avg_latency_ms": 35.3739,
+      "p95_latency_ms": 39.6147,
+      "p99_latency_ms": 48.8439,
+      "mode": "baseline",
+      "utterances_per_call": 200
+    }
+  ],
+  "concurrent_worker_scaling": {
+    "deterministic_4k": [
+      {
+        "call_count": 4000,
+        "elapsed_seconds": 2.3613,
+        "throughput_calls_per_sec": 1693.96,
+        "projected_calls_per_day": 146357713,
+        "avg_latency_ms": 0.5878,
+        "p95_latency_ms": 0.8903,
+        "p99_latency_ms": 1.1156,
+        "workers": 1,
+        "mode": "deterministic",
+        "scaling_speedup": 1.0
+      },
+      {
+        "call_count": 4000,
+        "elapsed_seconds": 3.7142,
+        "throughput_calls_per_sec": 1076.95,
+        "projected_calls_per_day": 93048406,
+        "avg_latency_ms": 0.6133,
+        "p95_latency_ms": 0.8057,
+        "p99_latency_ms": 0.9549,
+        "workers": 4,
+        "mode": "deterministic",
+        "scaling_speedup": 0.64
+      },
+      {
+        "call_count": 4000,
+        "elapsed_seconds": 2.9366,
+        "throughput_calls_per_sec": 1362.11,
+        "projected_calls_per_day": 117686728,
+        "avg_latency_ms": 0.6141,
+        "p95_latency_ms": 0.8376,
+        "p99_latency_ms": 1.0761,
+        "workers": 8,
+        "mode": "deterministic",
+        "scaling_speedup": 0.8
+      }
+    ],
+    "baseline_4k": [
+      {
+        "call_count": 4000,
+        "elapsed_seconds": 15.9532,
+        "throughput_calls_per_sec": 250.73,
+        "projected_calls_per_day": 21663362,
+        "avg_latency_ms": 3.985,
+        "p95_latency_ms": 5.3582,
+        "p99_latency_ms": 7.3204,
+        "workers": 1,
+        "mode": "baseline",
+        "scaling_speedup": 1.0
+      },
+      {
+        "call_count": 4000,
+        "elapsed_seconds": 10.865,
+        "throughput_calls_per_sec": 368.15,
+        "projected_calls_per_day": 31808424,
+        "avg_latency_ms": 7.7151,
+        "p95_latency_ms": 6.1162,
+        "p99_latency_ms": 32.9489,
+        "workers": 4,
+        "mode": "baseline",
+        "scaling_speedup": 1.47
+      },
+      {
+        "call_count": 4000,
+        "elapsed_seconds": 9.4589,
+        "throughput_calls_per_sec": 422.88,
+        "projected_calls_per_day": 36537000,
+        "avg_latency_ms": 11.8361,
+        "p95_latency_ms": 17.7313,
+        "p99_latency_ms": 44.9174,
+        "workers": 8,
+        "mode": "baseline",
+        "scaling_speedup": 1.69
+      }
+    ]
+  },
+  "queue_backlog_benchmarks": [
+    {
+      "call_count": 2000,
+      "elapsed_seconds": 1.6953,
+      "throughput_calls_per_sec": 1179.71,
+      "projected_calls_per_day": 101927185,
+      "avg_latency_ms": 0.6911,
+      "p95_latency_ms": 1.0648,
+      "p99_latency_ms": 1.3394,
+      "workers": 1,
+      "enqueue_seconds": 0.0958,
+      "succeeded_jobs": 2000,
+      "lost_jobs": 0,
+      "scaling_speedup": 1.0
+    },
+    {
+      "call_count": 2000,
+      "elapsed_seconds": 1.6207,
+      "throughput_calls_per_sec": 1234.06,
+      "projected_calls_per_day": 106622445,
+      "avg_latency_ms": 2.638,
+      "p95_latency_ms": 1.134,
+      "p99_latency_ms": 48.989,
+      "workers": 4,
+      "enqueue_seconds": 0.0991,
+      "succeeded_jobs": 2000,
+      "lost_jobs": 0,
+      "scaling_speedup": 1.05
+    }
+  ]
+}
