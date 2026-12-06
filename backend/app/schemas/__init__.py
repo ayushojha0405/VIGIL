@@ -1,5 +1,13 @@
 """Public Pydantic schema exports for VIGIL."""
 
+from .audit_query import (
+    AuditSummaryItem,
+    AuditSummaryListResponse,
+    CallAuditDetailResponse,
+    RuleCatalogItem,
+    ViolationExplorerItem,
+    ViolationExplorerResponse,
+)
 from .audit_result import (
     AuditResult,
     ComplianceCategory,
@@ -30,6 +38,9 @@ from .transcript import NormalizedUtterance, SpeakerInfo, SpeakerRole, Transcrip
 
 __all__ = [
     "AuditResult",
+    "AuditSummaryItem",
+    "AuditSummaryListResponse",
+    "CallAuditDetailResponse",
     "CallEvent",
     "CallIngestRequest",
     "CallIngestResponse",
@@ -47,6 +58,7 @@ __all__ = [
     "ReviewDetailResponse",
     "ReviewQueueItem",
     "ReviewQueueResponse",
+    "RuleCatalogItem",
     "SemanticLabel",
     "SemanticPrediction",
     "Severity",
@@ -56,4 +68,6 @@ __all__ = [
     "Utterance",
     "Verdict",
     "Violation",
+    "ViolationExplorerItem",
+    "ViolationExplorerResponse",
 ]

@@ -10,6 +10,7 @@ from ...core.exceptions import NotFoundError
 from ...engine.audit_pipeline import AuditPipeline
 from ...repositories.audit_repository import AuditRepository, InMemoryAuditRepository
 from ...repositories.call_repository import CallRepository, InMemoryCallRepository
+from ...schemas.audit_query import CallAuditDetailResponse
 from ...schemas.audit_result import AuditResult
 from ...schemas.call import (
     CallIngestRequest,
@@ -18,8 +19,10 @@ from ...schemas.call import (
     CallRecord,
     CallStatus,
 )
+from ...services.audit_query_service import AuditQueryService
 from ...services.ingestion_service import IngestionService
 from ...services.job_service import AuditJobService, AuditJobSubmissionResponse
+from .audits import get_audit_query_service
 from .jobs import get_job_service
 
 router = APIRouter(prefix="/calls", tags=["calls"])
@@ -206,3 +209,17 @@ async def audit_call_async_endpoint(
         duplicate_job=duplicate,
         message=msg,
     )
+
+
+@router.get(
+    "/{call_id}/detail",
+    response_model=CallAuditDetailResponse,
+    summary="Retrieve full Call Explorer detail bundle with aligned transcript turns",
+)
+async def get_call_detail(
+    call_id: str,
+    policy_version: str | None = Query(default=None, description="Optional policy version filter"),
+    query_service: AuditQueryService = Depends(get_audit_query_service),
+) -> CallAuditDetailResponse:
+    """Return CallRecord, chronologically indexed normalized utterances, AuditResult, and rule catalog."""
+    return query_service.get_call_audit_detail(call_id, policy_version=policy_version)
