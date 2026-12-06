@@ -52,8 +52,8 @@ Every phase ends with:
 - [x] Phase 20: Call Explorer & Violation Visualization (`feat: implement call explorer and violation viewer`)
 - [x] Phase 21: Analytics & Review Dashboard (`feat: implement compliance analytics and review dashboard`)
 - [x] Phase 22: Comprehensive Functional & Invariant Testing (`test: add comprehensive invariant and integration tests`)
-- [ ] Phase 23: Adversarial Testing & Performance Benchmarking (`test: add adversarial and scalability benchmarks`)
-- [ ] Phase 24: Dockerization, Documentation & Final Submission (`release: finalize VIGIL for Yubi engineering challenge`)
+- [x] Phase 23: Adversarial Testing & Performance Benchmarking (`test: add adversarial and scalability benchmarks`)
+- [x] Phase 24: Dockerization, Documentation & Final Submission (`release: finalize VIGIL for Yubi engineering challenge`)
 
 ---
 

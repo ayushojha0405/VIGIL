@@ -153,10 +153,64 @@ VIGIL/
    }
    ```
 
+6. **Start the React compliance dashboard (development mode):**
+   ```powershell
+   Push-Location frontend
+   npm install
+   npm run dev
+   ```
+   Dashboard runs at `http://localhost:5173` (proxying `/api` and `/health` to `127.0.0.1:8000`).
+
+---
+
+## One-Command Sample Evaluation (< 3 Minutes)
+
+Run the end-to-end sample evaluation across `sample_data/sample_calls.json` (Alembic migrations + FastAPI ingestion, auditing, analytics, and review queue verification without runtime model downloads):
+
+```bash
+make run
+# Or directly on Windows / Linux / macOS:
+python scripts/evaluate_sample.py
+```
+
+---
+
+## Docker & Full-Stack Deployment
+
+Launch PostgreSQL 16, Redis 7, FastAPI backend (with automatic `alembic upgrade head`), Celery async worker (`vigil.audits`), and Nginx-served React dashboard (`http://localhost:3000`):
+
+```bash
+docker compose up --build
+```
+
+> **Offline Model Note:** Large ML artifacts under `ml/models/` are `.gitignored` per repository hygiene rules. Docker defaults to `ML_ENABLED=false` (deterministic + invariant pipeline, zero network downloads). To enable ML scoring in Compose on a fresh clone, train the baseline locally (`python -m ml.training.train_baseline`) or place fine-tuned DeBERTa checkpoints in `ml/models/deberta_v3_compliance/` and start with `ML_ENABLED=true docker compose up --build`.
+
+Verify endpoints once healthy:
+- **Dashboard UI:** `http://localhost:3000`
+- **Backend Health:** `http://localhost:8000/health`
+- **API Docs (Swagger):** `http://localhost:8000/docs`
+
+---
+
+## Adversarial Testing & Scalability Benchmarks (Phase 23)
+
+Reproduce adversarial robustness metrics (32 calls across 7 threat vectors) and performance/concurrency/queue-backlog measurements (1k / 10k / 100k calls + 200-utterance transcripts):
+
+```bash
+make benchmark
+# Emits ml/evaluation/benchmark_results.json and docs/benchmark_report.md
+```
+
+Key measured highlights (full breakdown in [Quantitative Benchmark Report](docs/benchmark_report.md)):
+- **Adversarial F1:** `0.9756` (Precision `0.9524`, Recall `1.0000`, FNR `0.0000`) using calibrated Fine-Tuned `DeBERTa-v3-base` + Deterministic Invariant Guardrails.
+- **100,000-Call Throughput:** `59.80s` (`1,672.24 calls/s`, P99 `1.037 ms`) deterministic; `242.85 calls/s` single-process / `422.88 calls/s` (`1.69x` scaling across 8 workers) with TF-IDF Hybrid ML; `1,234.06 jobs/s` queue drain (`0` lost jobs).
+
 ---
 
 ## Documentation
 
+- [Technical Submission Report (<= 800 words)](SUBMISSION.md)
+- [Quantitative Performance & Adversarial Report](docs/benchmark_report.md)
 - [Software Requirements Specification](docs/requirements.md)
 - [Compliance Policies & Rule Catalog (`POL-001` – `POL-014`)](docs/compliance_policies.md)
 - [System Invariants (`INV-001` – `INV-006`, `SYS-001` – `SYS-010`)](docs/system_invariants.md)

@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# VCS & local Python caches
+.git
+.gitignore
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Frontend dependencies & build artifacts
+frontend/node_modules
+frontend/dist
+frontend/build
+
+# Exclude massive Transformer checkpoint from image context (mount via volume in Compose)
+ml/models/deberta_v3_compliance/*
+ml/datasets/raw/*
+!ml/models/deberta_v3_compliance/.gitkeep
+!ml/datasets/raw/.gitkeep
+
+# Runtime state & logs
+*.db
+*.sqlite*
+postgres_data/
+redis_data/
+*.log
+logs/
