@@ -275,3 +275,51 @@ export interface RedisHealthResponse {
   redis_connected: boolean | null;
   detail: string | null;
 }
+
+export interface CategoryDistributionItem {
+  category: ComplianceCategory;
+  count: number;
+  percentage: number;
+}
+
+export interface RuleStatItem {
+  rule_id: string;
+  rule_name: string | null;
+  severity: Severity;
+  count: number;
+}
+
+export interface AgentStatItem {
+  agent_id: string;
+  total_calls: number;
+  pass_count: number;
+  fail_count: number;
+  review_count: number;
+  violation_count: number;
+  fail_rate: number;
+}
+
+export interface DailyTrendItem {
+  date: string;
+  total_calls: number;
+  pass_count: number;
+  fail_count: number;
+  review_count: number;
+  violation_count: number;
+}
+
+export interface AnalyticsSummaryResponse {
+  total_calls_ingested: number;
+  total_calls_audited: number;
+  total_violations: number;
+  pass_rate: number;
+  avg_processing_time_ms: number;
+  pending_review_count: number;
+  human_reviewed_count: number;
+  verdict_distribution: Record<string, number>;
+  detection_method_counts: Record<string, number>;
+  category_distribution: CategoryDistributionItem[];
+  top_violated_rules: RuleStatItem[];
+  agent_stats: AgentStatItem[];
+  daily_trends: DailyTrendItem[];
+}

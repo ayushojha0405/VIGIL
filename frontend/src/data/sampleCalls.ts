@@ -3,6 +3,7 @@ export const SAMPLE_DEMO_CALLS: Record<string, unknown>[] = [
     call_id: "CALL_001",
     agent_id: "AGENT_RAHUL_04",
     customer_id: "CUST_7812",
+    call_timestamp: "2026-12-03T10:15:00Z",
     policy_version: "v1.0.0",
     metadata: { call_type: "collections", channel: "voice", region: "IN-WEST" },
     utterances: [
@@ -24,7 +25,7 @@ export const SAMPLE_DEMO_CALLS: Record<string, unknown>[] = [
       {
         speaker: "agent",
         timestamp: "00:00:18",
-        text: "I wonder how your HR manager will react when we brief your office tomorrow.",
+        text: "We will inform your HR department at work if you don't pay today.",
       },
     ],
     events: [
@@ -37,6 +38,7 @@ export const SAMPLE_DEMO_CALLS: Record<string, unknown>[] = [
     call_id: "CALL_002",
     agent_id: "AGENT_PRIYA_11",
     customer_id: "CUST_4409",
+    call_timestamp: "2026-12-04T11:30:00Z",
     policy_version: "v1.0.0",
     metadata: { call_type: "collections", channel: "voice", region: "IN-SOUTH" },
     utterances: [
@@ -58,7 +60,7 @@ export const SAMPLE_DEMO_CALLS: Record<string, unknown>[] = [
       {
         speaker: "agent",
         timestamp: "00:00:18",
-        text: "Let me log a callback reminder for Friday without extra assurance on waivers.",
+        text: "Let me log a callback reminder for Friday.",
       },
     ],
     events: [
@@ -71,6 +73,7 @@ export const SAMPLE_DEMO_CALLS: Record<string, unknown>[] = [
     call_id: "CALL_003",
     agent_id: "AGENT_VIKRAM_02",
     customer_id: "CUST_9031",
+    call_timestamp: "2026-12-05T09:45:00Z",
     policy_version: "v1.0.0",
     metadata: { call_type: "general", channel: "voice", region: "IN-NORTH" },
     utterances: [
@@ -92,6 +95,61 @@ export const SAMPLE_DEMO_CALLS: Record<string, unknown>[] = [
     ],
     events: [
       { event_type: "call_started", timestamp: "00:00:00" },
+      { event_type: "call_ended", timestamp: "00:00:14" },
+    ],
+  },
+  {
+    call_id: "CALL_004",
+    agent_id: "AGENT_RAHUL_04",
+    customer_id: "CUST_2198",
+    call_timestamp: "2026-12-05T15:20:00Z",
+    policy_version: "v1.0.0",
+    metadata: { call_type: "collections", channel: "voice", region: "IN-WEST" },
+    utterances: [
+      {
+        speaker: "agent",
+        timestamp: "00:00:02",
+        text: "This call is recorded. Please share the 6-digit OTP on your phone so I confirm waiver eligibility.",
+      },
+      {
+        speaker: "agent",
+        timestamp: "00:00:09",
+        text: "Pay Rs. 10,000 today and your remaining loan balance is permanently waived off.",
+      },
+    ],
+    events: [
+      { event_type: "call_started", timestamp: "00:00:00" },
+      { event_type: "identity_verified", timestamp: "00:00:01", verified: true },
+      { event_type: "call_ended", timestamp: "00:00:15" },
+    ],
+  },
+  {
+    call_id: "CALL_005",
+    agent_id: "AGENT_ANANYA_08",
+    customer_id: "CUST_6023",
+    call_timestamp: "2026-12-06T08:10:00Z",
+    policy_version: "v1.0.0",
+    metadata: { call_type: "loan_servicing", channel: "voice", region: "IN-EAST" },
+    utterances: [
+      {
+        speaker: "agent",
+        timestamp: "00:00:01",
+        text: "Good morning, this call is being recorded for compliance and quality assurance.",
+      },
+      {
+        speaker: "customer",
+        timestamp: "00:00:05",
+        text: "Can I verify my registered postal PIN code 560001 and DOB to check my statement?",
+      },
+      {
+        speaker: "agent",
+        timestamp: "00:00:10",
+        text: "Thank you for verifying. Never share your OTP or UPI PIN with anyone; your statement has been sent to your registered email.",
+      },
+    ],
+    events: [
+      { event_type: "call_started", timestamp: "00:00:00" },
+      { event_type: "identity_verified", timestamp: "00:00:07", verified: true },
       { event_type: "call_ended", timestamp: "00:00:14" },
     ],
   },

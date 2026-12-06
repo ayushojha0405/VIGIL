@@ -9,6 +9,7 @@ from ...repositories import (
     InMemoryCallRepository,
 )
 from ...schemas.audit_query import (
+    AnalyticsSummaryResponse,
     AuditSummaryListResponse,
     RuleCatalogItem,
     ViolationExplorerResponse,
@@ -92,3 +93,16 @@ async def list_rule_catalog(
 ) -> list[RuleCatalogItem]:
     """Return metadata and descriptions for all active compliance rules."""
     return service.get_rule_catalog()
+
+
+@router.get(
+    "/analytics",
+    response_model=AnalyticsSummaryResponse,
+    summary="Aggregate compliance verdicts, categories, rules, agent stats, and daily trends",
+)
+async def get_analytics_summary(
+    policy_version: str | None = Query(default=None),
+    service: AuditQueryService = Depends(get_audit_query_service),
+) -> AnalyticsSummaryResponse:
+    """Return operational analytics data for dashboard KPIs and Recharts visualizations."""
+    return service.get_analytics_summary(policy_version=policy_version)

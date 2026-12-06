@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { RefreshCw, Search } from "lucide-react";
 import { vigilApi } from "../api/client";
 import {
@@ -19,12 +19,13 @@ const VERDICT_TABS: Array<{ label: string; value: Verdict | "" }> = [
 ];
 
 export function CallExplorerPage() {
+  const [searchParams] = useSearchParams();
   const [items, setItems] = useState<AuditSummaryItem[]>([]);
   const [verdictCounts, setVerdictCounts] = useState<Record<string, number>>({});
   const [total, setTotal] = useState(0);
   const [verdictFilter, setVerdictFilter] = useState<Verdict | "">("");
   const [searchInput, setSearchInput] = useState("");
-  const [agentFilter, setAgentFilter] = useState("");
+  const [agentFilter, setAgentFilter] = useState(() => searchParams.get("agent") ?? "");
   const [policyFilter, setPolicyFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

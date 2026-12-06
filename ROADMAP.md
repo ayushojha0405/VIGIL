@@ -50,8 +50,8 @@ Every phase ends with:
 - [x] Phase 18: Human Review & Audit Trail (`feat: implement human review and audit trail`)
 - [x] Phase 19: React Frontend Initialization (`feat: initialize React compliance dashboard`)
 - [x] Phase 20: Call Explorer & Violation Visualization (`feat: implement call explorer and violation viewer`)
-- [ ] Phase 21: Analytics & Review Dashboard (`feat: implement compliance analytics and review dashboard`)
-- [ ] Phase 22: Comprehensive Functional & Invariant Testing (`test: add comprehensive invariant and integration tests`)
+- [x] Phase 21: Analytics & Review Dashboard (`feat: implement compliance analytics and review dashboard`)
+- [x] Phase 22: Comprehensive Functional & Invariant Testing (`test: add comprehensive invariant and integration tests`)
 - [ ] Phase 23: Adversarial Testing & Performance Benchmarking (`test: add adversarial and scalability benchmarks`)
 - [ ] Phase 24: Dockerization, Documentation & Final Submission (`release: finalize VIGIL for Yubi engineering challenge`)
 

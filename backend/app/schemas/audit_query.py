@@ -103,3 +103,61 @@ class CallAuditDetailResponse(BaseModel):
     normalized_utterances: list[NormalizedUtterance] = Field(default_factory=list)
     audit_result: AuditResult | None = None
     rule_catalog: dict[str, RuleCatalogItem] = Field(default_factory=dict)
+
+
+class CategoryDistributionItem(BaseModel):
+    """Violation count and percentage share for a compliance category."""
+
+    category: ComplianceCategory
+    count: int = Field(ge=0)
+    percentage: float = Field(ge=0.0, le=100.0)
+
+
+class RuleStatItem(BaseModel):
+    """Aggregated violation count per policy rule."""
+
+    rule_id: str
+    rule_name: str | None = None
+    severity: Severity
+    count: int = Field(ge=0)
+
+
+class AgentStatItem(BaseModel):
+    """Per-agent compliance summary across audited calls."""
+
+    agent_id: str
+    total_calls: int = Field(ge=0)
+    pass_count: int = Field(ge=0)
+    fail_count: int = Field(ge=0)
+    review_count: int = Field(ge=0)
+    violation_count: int = Field(ge=0)
+    fail_rate: float = Field(ge=0.0, le=100.0)
+
+
+class DailyTrendItem(BaseModel):
+    """Daily aggregated verdict and violation trend point."""
+
+    date: str
+    total_calls: int = Field(ge=0)
+    pass_count: int = Field(ge=0)
+    fail_count: int = Field(ge=0)
+    review_count: int = Field(ge=0)
+    violation_count: int = Field(ge=0)
+
+
+class AnalyticsSummaryResponse(BaseModel):
+    """Dashboard analytics bundle returned by GET /api/v1/audits/analytics."""
+
+    total_calls_ingested: int = Field(ge=0)
+    total_calls_audited: int = Field(ge=0)
+    total_violations: int = Field(ge=0)
+    pass_rate: float = Field(ge=0.0, le=100.0)
+    avg_processing_time_ms: float = Field(ge=0.0)
+    pending_review_count: int = Field(ge=0)
+    human_reviewed_count: int = Field(ge=0)
+    verdict_distribution: dict[str, int] = Field(default_factory=dict)
+    detection_method_counts: dict[str, int] = Field(default_factory=dict)
+    category_distribution: list[CategoryDistributionItem] = Field(default_factory=list)
+    top_violated_rules: list[RuleStatItem] = Field(default_factory=list)
+    agent_stats: list[AgentStatItem] = Field(default_factory=list)
+    daily_trends: list[DailyTrendItem] = Field(default_factory=list)

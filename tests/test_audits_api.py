@@ -15,6 +15,7 @@ def test_audits_listing_violations_rules_and_call_detail_alignment() -> None:
     out_of_order_fail = {
         "call_id": "CALL_EXP_FAIL",
         "agent_id": "AGENT_A1",
+        "call_timestamp": "2026-12-03T10:00:00Z",
         "policy_version": "v1.0.0",
         "metadata": {"call_type": "collections"},
         # Intentionally submitted out of chronological order to test index alignment!
@@ -87,3 +88,15 @@ def test_audits_listing_violations_rules_and_call_detail_alignment() -> None:
         assert d_body["normalized_utterances"][1]["index"] == 1
         pol001 = next(v for v in d_body["audit_result"]["violations"] if v["rule_id"] == "POL-001")
         assert pol001["utterance_index"] == 0
+
+        # 5) Analytics endpoint aggregation
+        analytics = client.get("/api/v1/audits/analytics")
+        assert analytics.status_code == 200
+        a_body = analytics.json()
+        assert a_body["total_calls_ingested"] == 2
+        assert a_body["total_calls_audited"] == 2
+        assert a_body["verdict_distribution"]["FAIL"] == 1
+        assert a_body["verdict_distribution"]["PASS"] == 1
+        assert len(a_body["agent_stats"]) == 2
+        assert len(a_body["top_violated_rules"]) >= 2
+        assert len(a_body["daily_trends"]) >= 1

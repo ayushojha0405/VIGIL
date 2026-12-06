@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, defaultdict
 
 from ..core.exceptions import NotFoundError
 from ..ingestion.preprocessing import preprocess_call
 from ..repositories import AuditRepository, CallRepository
 from ..rules.rule_registry import RuleRegistry, build_default_rule_registry
 from ..schemas.audit_query import (
+    AgentStatItem,
+    AnalyticsSummaryResponse,
     AuditSummaryItem,
     AuditSummaryListResponse,
     CallAuditDetailResponse,
+    CategoryDistributionItem,
+    DailyTrendItem,
     RuleCatalogItem,
+    RuleStatItem,
     ViolationExplorerItem,
     ViolationExplorerResponse,
 )
@@ -260,4 +265,148 @@ class AuditQueryService:
             normalized_utterances=preprocessed.utterances,
             audit_result=audit_result,
             rule_catalog=dict(self._catalog_map),
+        )
+
+    def get_analytics_summary(
+        self,
+        *,
+        policy_version: str | None = None,
+    ) -> AnalyticsSummaryResponse:
+        """Aggregate audited call verdicts, category shares, top rules, agent stats, and daily trends."""
+        all_calls, total_calls_ingested = self._call_repository.list_calls(
+            policy_version=policy_version,
+            limit=10_000,
+            offset=0,
+        )
+        call_date_map = {
+            (c.call_id, c.policy_version): (c.call_timestamp or c.ingested_at).date().isoformat()
+            for c in all_calls
+        }
+
+        all_audits, _ = self._audit_repository.list_audits(
+            policy_version=policy_version,
+            limit=10_000,
+            offset=0,
+        )
+
+        verdict_counts: dict[str, int] = {v.value: 0 for v in Verdict}
+        method_counts: dict[str, int] = {m.value: 0 for m in DetectionMethod}
+        category_counts: Counter[ComplianceCategory] = Counter()
+        rule_counts: Counter[str] = Counter()
+        rule_severity: dict[str, Severity] = {}
+
+        agent_buckets: dict[str, dict[str, int]] = defaultdict(
+            lambda: {"total": 0, "PASS": 0, "FAIL": 0, "REVIEW": 0, "violations": 0}
+        )
+        daily_buckets: dict[str, dict[str, int]] = defaultdict(
+            lambda: {"total": 0, "PASS": 0, "FAIL": 0, "REVIEW": 0, "violations": 0}
+        )
+
+        total_violations = 0
+        latencies: list[float] = []
+        pending_review_count = 0
+        human_reviewed_count = 0
+
+        for audit in all_audits:
+            verdict_counts[audit.verdict.value] = verdict_counts.get(audit.verdict.value, 0) + 1
+            if audit.verdict == Verdict.REVIEW:
+                pending_review_count += 1
+            if audit.human_reviews:
+                human_reviewed_count += 1
+            if audit.processing_time_ms is not None:
+                latencies.append(audit.processing_time_ms)
+
+            v_count = len(audit.violations)
+            total_violations += v_count
+
+            agent_key = audit.agent_id or "UNKNOWN_AGENT"
+            ag = agent_buckets[agent_key]
+            ag["total"] += 1
+            ag[audit.verdict.value] += 1
+            ag["violations"] += v_count
+
+            date_key = call_date_map.get(
+                (audit.call_id, audit.policy_version),
+                audit.audit_timestamp.date().isoformat(),
+            )
+            day = daily_buckets[date_key]
+            day["total"] += 1
+            day[audit.verdict.value] += 1
+            day["violations"] += v_count
+
+            for viol in audit.violations:
+                category_counts[viol.category] += 1
+                rule_counts[viol.rule_id] += 1
+                rule_severity[viol.rule_id] = viol.severity
+                method_counts[viol.detection_method.value] = (
+                    method_counts.get(viol.detection_method.value, 0) + 1
+                )
+
+        total_audited = len(all_audits)
+        pass_rate = round((verdict_counts["PASS"] / total_audited) * 100.0, 2) if total_audited else 0.0
+        avg_latency = round(sum(latencies) / len(latencies), 2) if latencies else 0.0
+
+        category_dist = [
+            CategoryDistributionItem(
+                category=cat,
+                count=cnt,
+                percentage=round((cnt / total_violations) * 100.0, 1) if total_violations else 0.0,
+            )
+            for cat, cnt in category_counts.most_common()
+        ]
+
+        top_rules = [
+            RuleStatItem(
+                rule_id=rid,
+                rule_name=self._catalog_map[rid].name if rid in self._catalog_map else None,
+                severity=rule_severity.get(rid, Severity.MEDIUM),
+                count=cnt,
+            )
+            for rid, cnt in rule_counts.most_common()
+        ]
+
+        agent_stats = [
+            AgentStatItem(
+                agent_id=aid,
+                total_calls=stats["total"],
+                pass_count=stats["PASS"],
+                fail_count=stats["FAIL"],
+                review_count=stats["REVIEW"],
+                violation_count=stats["violations"],
+                fail_rate=round((stats["FAIL"] / stats["total"]) * 100.0, 1)
+                if stats["total"]
+                else 0.0,
+            )
+            for aid, stats in sorted(
+                agent_buckets.items(),
+                key=lambda kv: (-kv[1]["violations"], -kv[1]["FAIL"], kv[0]),
+            )
+        ]
+
+        daily_trends = [
+            DailyTrendItem(
+                date=day_str,
+                total_calls=stats["total"],
+                pass_count=stats["PASS"],
+                fail_count=stats["FAIL"],
+                review_count=stats["REVIEW"],
+                violation_count=stats["violations"],
+            )
+            for day_str, stats in sorted(daily_buckets.items())
+        ]
+
+        return AnalyticsSummaryResponse(
+            total_calls_ingested=total_calls_ingested,
+            total_calls_audited=total_audited,
+            total_violations=total_violations,
+            pass_rate=pass_rate,
+            avg_processing_time_ms=avg_latency,
+            pending_review_count=pending_review_count,
+            human_reviewed_count=human_reviewed_count,
+            verdict_distribution=verdict_counts,
+            detection_method_counts=method_counts,
+            category_distribution=category_dist,
+            top_violated_rules=top_rules,
+            agent_stats=agent_stats,
+            daily_trends=daily_trends,
         )

@@ -1,4 +1,5 @@
 import type {
+  AnalyticsSummaryResponse,
   AuditResult,
   AuditSummaryListResponse,
   CallAuditDetailResponse,
@@ -133,6 +134,11 @@ export const vigilApi = {
     ),
 
   listRuleCatalog: () => requestJson<RuleCatalogItem[]>("/audits/rules"),
+
+  getAnalyticsSummary: (policyVersion?: string) =>
+    requestJson<AnalyticsSummaryResponse>(
+      `/audits/analytics${buildQuery({ policy_version: policyVersion })}`,
+    ),
 
   getCallDetail: (callId: string, policyVersion?: string) =>
     requestJson<CallAuditDetailResponse>(
